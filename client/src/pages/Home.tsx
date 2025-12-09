@@ -267,7 +267,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="sticky top-0 z-40 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <header className="sticky top-0 z-40 w-full border-b border-border/20 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/90 shadow-sm">
         <div className="container flex h-16 items-center justify-between">
           <div className="flex items-center gap-3">
             <img src="/trace-logo.svg" alt="Trace Restoration" className="h-8" />
@@ -279,8 +279,8 @@ export default function Home() {
                 onClick={() => scrollToSection(section.id)}
                 className={`px-4 py-2 text-sm font-medium rounded-lg transition-colors ${
                   activeSection === section.id
-                    ? "text-primary"
-                    : "text-muted-foreground hover:text-foreground"
+                    ? "text-primary bg-primary/10"
+                    : "text-slate-700 hover:text-slate-900 hover:bg-slate-100"
                 }`}
               >
                 {section.title}
@@ -343,11 +343,16 @@ export default function Home() {
       <section id="intro" className="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-card/50" />
         <div className="container relative z-10 text-center py-20">
-          <img 
-            src="/trace-logo.svg" 
-            alt="Trace Restoration" 
-            className="h-16 mx-auto mb-8 opacity-90"
-          />
+          <div className="relative inline-block mb-8">
+            {/* Glow effect behind logo */}
+            <div className="absolute inset-0 blur-3xl opacity-30 bg-white rounded-full scale-150" />
+            <div className="absolute inset-0 blur-2xl opacity-20 bg-primary rounded-full scale-125" />
+            <img 
+              src="/trace-logo.svg" 
+              alt="Trace Restoration" 
+              className="h-16 relative z-10"
+            />
+          </div>
           <h1 className="text-5xl md:text-6xl font-bold mb-6">
             Welcome to Your New
             <br />
