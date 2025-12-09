@@ -1,28 +1,635 @@
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Loader2 } from "lucide-react";
-import { APP_LOGO, APP_TITLE } from "@/const";
-import { Streamdown } from 'streamdown';
+import { Card, CardContent } from "@/components/ui/card";
+import { 
+  BookOpen, 
+  Users, 
+  Building2, 
+  Target, 
+  Home as HomeIcon, 
+  FileText, 
+  Phone, 
+  Calendar,
+  Package,
+  Menu,
+  X,
+  ChevronRight
+} from "lucide-react";
 
-/**
- * All content in this page are only for example, replace with your own feature implementation
- * When building pages, remember your instructions in Frontend Best Practices, Design Guide and Common Pitfalls
- */
 export default function Home() {
-  // If theme is switchable in App.tsx, we can implement theme toggling like this:
-  // const { theme, toggleTheme } = useTheme();
+  const [activeSection, setActiveSection] = useState("intro");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Use APP_LOGO (as image src) and APP_TITLE if needed
+  const sections = [
+    { id: "intro", title: "Welcome", icon: HomeIcon },
+    { id: "overview", title: "Sales Journey Overview", icon: Target },
+    { id: "leads", title: "1. Leads", icon: Users },
+    { id: "accounts", title: "2. Accounts & Contacts", icon: Building2 },
+    { id: "opportunities", title: "3. Opportunities", icon: Target },
+    { id: "properties", title: "4. Properties", icon: Building2 },
+    { id: "rfps", title: "5. RFPs", icon: FileText },
+    { id: "activities", title: "6. Activities", icon: Phone },
+    { id: "services", title: "7. Service Products", icon: Package },
+    { id: "scenario", title: "Real-World Scenario", icon: BookOpen },
+    { id: "best-practices", title: "Best Practices", icon: ChevronRight },
+  ];
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY + 100;
+      
+      for (const section of sections) {
+        const element = document.getElementById(section.id);
+        if (element) {
+          const { offsetTop, offsetHeight } = element;
+          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
+            setActiveSection(section.id);
+            break;
+          }
+        }
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const scrollToSection = (id: string) => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+      setMobileMenuOpen(false);
+    }
+  };
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <main>
-        {/* Example: lucide-react for icons */}
-        <Loader2 className="animate-spin" />
-        Example Page
-        {/* Example: Streamdown for markdown rendering */}
-        <Streamdown>Any **markdown** content</Streamdown>
-        <Button variant="default">Example Button</Button>
-      </main>
+    <div className="min-h-screen bg-background">
+      {/* Header */}
+      <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+        <div className="container flex h-16 items-center justify-between">
+          <div className="flex items-center gap-2">
+            <BookOpen className="h-6 w-6 text-primary" />
+            <h1 className="text-xl font-bold">Trace Restoration BDM Guide</h1>
+          </div>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="md:hidden"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          >
+            {mobileMenuOpen ? <X /> : <Menu />}
+          </Button>
+        </div>
+      </header>
+
+      <div className="container flex gap-8 py-8">
+        {/* Sidebar Navigation */}
+        <aside
+          className={`${
+            mobileMenuOpen ? "block" : "hidden"
+          } md:block fixed md:sticky top-16 left-0 z-30 h-[calc(100vh-4rem)] w-64 overflow-y-auto border-r bg-background p-4 md:top-16`}
+        >
+          <nav className="space-y-1">
+            {sections.map((section) => {
+              const Icon = section.icon;
+              return (
+                <button
+                  key={section.id}
+                  onClick={() => scrollToSection(section.id)}
+                  className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors ${
+                    activeSection === section.id
+                      ? "bg-primary text-primary-foreground"
+                      : "hover:bg-accent"
+                  }`}
+                >
+                  <Icon className="h-4 w-4" />
+                  {section.title}
+                </button>
+              );
+            })}
+          </nav>
+        </aside>
+
+        {/* Main Content */}
+        <main className="flex-1 max-w-4xl">
+          {/* Introduction */}
+          <section id="intro" className="mb-16">
+            <div className="mb-8">
+              <h1 className="text-4xl font-bold mb-4">Welcome to the New Trace Restoration CRM!</h1>
+              <p className="text-lg text-muted-foreground">
+                Hello BDM Team! Welcome to your new and improved Zoho CRM, custom-built to make your sales process faster, smarter, and more efficient.
+              </p>
+            </div>
+            <Card className="bg-primary/5 border-primary/20">
+              <CardContent className="pt-6">
+                <p className="text-base">
+                  This guide will walk you through the complete sales journey, from a brand new lead to a happy, long-term customer. 
+                  We've designed this system to be your trusted sidekick, helping you focus on what you do best: building relationships and closing deals.
+                </p>
+              </CardContent>
+            </Card>
+          </section>
+
+          {/* Overview */}
+          <section id="overview" className="mb-16">
+            <h2 className="text-3xl font-bold mb-6">The Sales Journey: A Quick Overview</h2>
+            <p className="mb-6 text-muted-foreground">
+              Our sales process is a journey, and our CRM is the map. Here's the path we'll follow:
+            </p>
+            <div className="grid gap-4">
+              {[
+                { num: "1", title: "Leads", desc: "New prospects and potential clients start here." },
+                { num: "2", title: "Accounts & Contacts", desc: "Once qualified, leads become accounts (the companies) and contacts (the people)." },
+                { num: "3", title: "Opportunities", desc: "This is where we track the deals we're working on." },
+                { num: "4", title: "Properties", desc: "Our custom module for managing the properties we service." },
+                { num: "5", title: "Activities", desc: "Logging our calls and meetings to keep track of our interactions." },
+                { num: "6", title: "Service Products", desc: "Our catalog of restoration services." },
+                { num: "7", title: "RFPs", desc: "Tracking formal requests for proposals." },
+              ].map((step) => (
+                <Card key={step.num}>
+                  <CardContent className="flex items-start gap-4 pt-6">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold">
+                      {step.num}
+                    </div>
+                    <div>
+                      <h3 className="font-semibold mb-1">{step.title}</h3>
+                      <p className="text-sm text-muted-foreground">{step.desc}</p>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </section>
+
+          {/* Leads Section */}
+          <section id="leads" className="mb-16">
+            <h2 className="text-3xl font-bold mb-6">1. Leads: Where it All Begins</h2>
+            <p className="mb-6 text-muted-foreground">
+              Every new prospect, whether from a cold call, a referral, or a marketing campaign, starts as a <strong>Lead</strong>. 
+              Your goal with a lead is to qualify them and see if there's a real opportunity to work together.
+            </p>
+
+            <h3 className="text-2xl font-semibold mb-4">The Leads List View</h3>
+            <p className="mb-4 text-muted-foreground">
+              When you click on the "Leads" module, you'll see a list of all your leads. You can easily see the lead's name, company, email, phone number, and lead source.
+            </p>
+            <img 
+              src="/screenshots/02_leads_list.webp" 
+              alt="Leads List View" 
+              className="w-full rounded-lg border shadow-sm mb-8"
+            />
+
+            <h3 className="text-2xl font-semibold mb-4">A Closer Look at a Lead</h3>
+            <p className="mb-4 text-muted-foreground">
+              Let's take a look at a sample lead, <strong>Karen Jaimes</strong> from <strong>Riviera Property Management</strong>.
+            </p>
+            <img 
+              src="/screenshots/03_lead_detail.webp" 
+              alt="Lead Detail Page" 
+              className="w-full rounded-lg border shadow-sm mb-6"
+            />
+
+            <Card className="mb-6">
+              <CardContent className="pt-6">
+                <h4 className="font-semibold mb-3">Custom Fields for Leads: Opportunity Potential</h4>
+                <p className="text-sm text-muted-foreground mb-3">
+                  We've added a special section called <strong>"Opportunity Potential"</strong> to help us quickly identify the types of services a lead might be interested in. This is a key part of our qualification process.
+                </p>
+                <ul className="space-y-2 text-sm">
+                  <li className="flex items-center gap-2">
+                    <div className="h-2 w-2 rounded-full bg-primary" />
+                    Remediation
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <div className="h-2 w-2 rounded-full bg-primary" />
+                    Mitigation
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <div className="h-2 w-2 rounded-full bg-primary" />
+                    Emergency
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <div className="h-2 w-2 rounded-full bg-primary" />
+                    Environmental
+                  </li>
+                </ul>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-accent">
+              <CardContent className="pt-6">
+                <h4 className="font-semibold mb-2">What's Next?</h4>
+                <p className="text-sm">
+                  Once you've made contact with a lead and determined that they are a good fit for our services, it's time to <strong>convert</strong> them. 
+                  This is a crucial step in the sales journey, and it's where the magic happens! Converting a lead will automatically create an Account, a Contact, and an Opportunity.
+                </p>
+              </CardContent>
+            </Card>
+          </section>
+
+          {/* Accounts & Contacts Section */}
+          <section id="accounts" className="mb-16">
+            <h2 className="text-3xl font-bold mb-6">2. Accounts & Contacts: Building Relationships</h2>
+            <p className="mb-6 text-muted-foreground">
+              Once a lead is converted, they become an <strong>Account</strong> (the company) and a <strong>Contact</strong> (the person). 
+              This is where we manage our ongoing relationships with clients.
+            </p>
+
+            <h3 className="text-2xl font-semibold mb-4">Accounts: The Companies We Work With</h3>
+            <p className="mb-4 text-muted-foreground">
+              An Account represents a company we do business with, like a property management firm, an HOA, or an insurance company.
+            </p>
+            <img 
+              src="/screenshots/04_accounts_list.webp" 
+              alt="Accounts List View" 
+              className="w-full rounded-lg border shadow-sm mb-6"
+            />
+
+            <Card className="mb-8">
+              <CardContent className="pt-6">
+                <h4 className="font-semibold mb-3">Custom Fields for Accounts: Client Status</h4>
+                <p className="text-sm text-muted-foreground mb-3">
+                  We've added custom fields to our Accounts to track their current status with us:
+                </p>
+                <ul className="space-y-2 text-sm">
+                  <li className="flex items-center gap-2">
+                    <div className="h-2 w-2 rounded-full bg-primary" />
+                    Current Emergency Client
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <div className="h-2 w-2 rounded-full bg-primary" />
+                    Current Environmental Client
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <div className="h-2 w-2 rounded-full bg-primary" />
+                    Current Mitigation Client
+                  </li>
+                </ul>
+              </CardContent>
+            </Card>
+
+            <h3 className="text-2xl font-semibold mb-4">Contacts: The People We Know</h3>
+            <p className="mb-4 text-muted-foreground">
+              A Contact is an individual person associated with an Account. We've renamed the "Contacts" module to <strong>"Account Contacts"</strong> to make it clear that every contact should be linked to an account.
+            </p>
+            <img 
+              src="/screenshots/08_account_contacts_list.webp" 
+              alt="Account Contacts List View" 
+              className="w-full rounded-lg border shadow-sm"
+            />
+          </section>
+
+          {/* Opportunities Section */}
+          <section id="opportunities" className="mb-16">
+            <h2 className="text-3xl font-bold mb-6">3. Opportunities: Tracking Your Deals</h2>
+            <p className="mb-6 text-muted-foreground">
+              An <strong>Opportunity</strong> represents a potential sale. This is where you track the progress of a deal from the initial conversation to the final handshake.
+            </p>
+
+            <h3 className="text-2xl font-semibold mb-4">The Opportunities List View</h3>
+            <img 
+              src="/screenshots/05_opportunities_list.webp" 
+              alt="Opportunities List View" 
+              className="w-full rounded-lg border shadow-sm mb-6"
+            />
+
+            <Card>
+              <CardContent className="pt-6">
+                <h4 className="font-semibold mb-3">The Sales Pipeline: Stages of an Opportunity</h4>
+                <p className="text-sm text-muted-foreground mb-4">
+                  Each opportunity moves through a series of stages, which make up our sales pipeline. These stages help us understand where each deal is in the process and what we need to do to move it forward.
+                </p>
+                <ol className="space-y-3 text-sm">
+                  <li className="flex gap-3">
+                    <span className="font-semibold text-primary">1.</span>
+                    <div>
+                      <strong>Qualification:</strong> We're gathering information and determining if this is a real opportunity.
+                    </div>
+                  </li>
+                  <li className="flex gap-3">
+                    <span className="font-semibold text-primary">2.</span>
+                    <div>
+                      <strong>Needs Analysis:</strong> We're digging deeper to understand the client's specific needs.
+                    </div>
+                  </li>
+                  <li className="flex gap-3">
+                    <span className="font-semibold text-primary">3.</span>
+                    <div>
+                      <strong>Proposal/Price Quote:</strong> We've sent a proposal or price quote to the client.
+                    </div>
+                  </li>
+                  <li className="flex gap-3">
+                    <span className="font-semibold text-primary">4.</span>
+                    <div>
+                      <strong>Negotiation/Review:</strong> We're in discussions with the client about the terms of the deal.
+                    </div>
+                  </li>
+                  <li className="flex gap-3">
+                    <span className="font-semibold text-primary">5.</span>
+                    <div>
+                      <strong>Closed Won:</strong> We've won the deal!
+                    </div>
+                  </li>
+                  <li className="flex gap-3">
+                    <span className="font-semibold text-primary">6.</span>
+                    <div>
+                      <strong>Closed Lost:</strong> We've lost the deal.
+                    </div>
+                  </li>
+                </ol>
+              </CardContent>
+            </Card>
+          </section>
+
+          {/* Properties Section */}
+          <section id="properties" className="mb-16">
+            <h2 className="text-3xl font-bold mb-6">4. Properties: Our Custom-Built Module</h2>
+            <p className="mb-6 text-muted-foreground">
+              We've created a brand new, custom module called <strong>Properties</strong> to help us manage the physical properties we service. 
+              This is a key part of our business, and this module is designed to make it easy to track all the important details.
+            </p>
+
+            <h3 className="text-2xl font-semibold mb-4">The Properties List View</h3>
+            <img 
+              src="/screenshots/06_properties_list.webp" 
+              alt="Properties List View" 
+              className="w-full rounded-lg border shadow-sm mb-6"
+            />
+
+            <Card>
+              <CardContent className="pt-6">
+                <p className="text-sm text-muted-foreground mb-3">
+                  In this module, you can track everything you need to know about a property, including:
+                </p>
+                <ul className="grid grid-cols-2 gap-2 text-sm">
+                  <li className="flex items-center gap-2">
+                    <ChevronRight className="h-4 w-4 text-primary" />
+                    Property Name
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <ChevronRight className="h-4 w-4 text-primary" />
+                    Property Owner
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <ChevronRight className="h-4 w-4 text-primary" />
+                    Managing Account
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <ChevronRight className="h-4 w-4 text-primary" />
+                    Number of Units
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <ChevronRight className="h-4 w-4 text-primary" />
+                    Maintenance History
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <ChevronRight className="h-4 w-4 text-primary" />
+                    Geographic Location
+                  </li>
+                </ul>
+              </CardContent>
+            </Card>
+          </section>
+
+          {/* RFPs Section */}
+          <section id="rfps" className="mb-16">
+            <h2 className="text-3xl font-bold mb-6">5. RFPs: Tracking Requests for Proposals</h2>
+            <p className="mb-6 text-muted-foreground">
+              We've repurposed the standard "Cases" module and renamed it to <strong>RFPs</strong> to track all our Requests for Proposals. 
+              This is a great way to manage the RFP process from start to finish.
+            </p>
+
+            <img 
+              src="/screenshots/07_rfps_empty.webp" 
+              alt="RFPs Module" 
+              className="w-full rounded-lg border shadow-sm mb-6"
+            />
+
+            <Card>
+              <CardContent className="pt-6">
+                <p className="text-sm">
+                  When you receive an RFP, you can create a new RFP record in the CRM. This will allow you to track the status of the RFP, 
+                  assign tasks to team members, and store all related documents in one place.
+                </p>
+              </CardContent>
+            </Card>
+          </section>
+
+          {/* Activities Section */}
+          <section id="activities" className="mb-16">
+            <h2 className="text-3xl font-bold mb-6">6. Activities: Logging Your Calls & Meetings</h2>
+            <p className="mb-6 text-muted-foreground">
+              Logging your activities is one of the most important things you can do in the CRM. It creates a record of all your interactions with clients and prospects, 
+              which is essential for staying organized and providing great service.
+            </p>
+
+            <h3 className="text-2xl font-semibold mb-4">Calls: Tracking Your Phone Conversations</h3>
+            <p className="mb-4 text-muted-foreground">
+              Whenever you have a phone call with a lead, contact, or account, you should log it in the Calls module.
+            </p>
+            <img 
+              src="/screenshots/11_calls_list.webp" 
+              alt="Calls List View" 
+              className="w-full rounded-lg border shadow-sm mb-8"
+            />
+
+            <h3 className="text-2xl font-semibold mb-4">Meetings: Tracking Your Appointments</h3>
+            <p className="mb-4 text-muted-foreground">
+              When you schedule a meeting with a client or prospect, you should create it in the Meetings module.
+            </p>
+            <img 
+              src="/screenshots/12_meetings_list.webp" 
+              alt="Meetings List View" 
+              className="w-full rounded-lg border shadow-sm"
+            />
+          </section>
+
+          {/* Service Products Section */}
+          <section id="services" className="mb-16">
+            <h2 className="text-3xl font-bold mb-6">7. Service Products: Our Restoration Service Catalog</h2>
+            <p className="mb-6 text-muted-foreground">
+              We've created a comprehensive catalog of all our restoration services in the <strong>Service Products</strong> module. 
+              This makes it easy to add specific services to an opportunity, so we can track exactly what the client is interested in.
+            </p>
+
+            <img 
+              src="/screenshots/10_service_products_list.webp" 
+              alt="Service Products List View" 
+              className="w-full rounded-lg border shadow-sm mb-6"
+            />
+
+            <Card>
+              <CardContent className="pt-6">
+                <p className="text-sm">
+                  We have a wide range of services, from emergency services like water testing and storm damage cleanup, 
+                  to reconstruction services like build back and commercial reconstruction. By using this service catalog, 
+                  we can ensure that our proposals are accurate and that we're tracking our sales with a high level of detail.
+                </p>
+              </CardContent>
+            </Card>
+          </section>
+
+          {/* Real-World Scenario */}
+          <section id="scenario" className="mb-16">
+            <h2 className="text-3xl font-bold mb-6">A Real-World Scenario: From Lead to Happy Customer</h2>
+            <p className="mb-6 text-muted-foreground">
+              Let's walk through a complete sales cycle from start to finish, using a fictional example to bring everything together.
+            </p>
+
+            <Card className="mb-6 bg-primary/5 border-primary/20">
+              <CardContent className="pt-6">
+                <h3 className="text-xl font-semibold mb-3">Meet Sarah Chen: Our New Lead</h3>
+                <p className="text-sm">
+                  You receive a phone call from <strong>Sarah Chen</strong>, the Property Manager at <strong>Oceanview HOA</strong>. 
+                  She mentions that they recently had water damage in one of their buildings and they need help with mitigation and reconstruction.
+                </p>
+              </CardContent>
+            </Card>
+
+            <div className="space-y-6">
+              {[
+                {
+                  step: "1",
+                  title: "Create a Lead",
+                  desc: "You create a new lead in the CRM for Sarah Chen. You fill in her contact information, the company name (Oceanview HOA), and select \"Cold Call\" as the lead source. You also check the boxes for \"Mitigation\" and \"Emergency\" in the \"Opportunity Potential\" section."
+                },
+                {
+                  step: "2",
+                  title: "Log the Call",
+                  desc: "Right after the call, you log it in the Calls module. You note that it was an inbound call, and you add a brief description of what was discussed."
+                },
+                {
+                  step: "3",
+                  title: "Schedule a Meeting",
+                  desc: "Sarah is interested in learning more, so you schedule a meeting with her for next week. You create the meeting in the Meetings module, invite Sarah, and add the location (Oceanview HOA office)."
+                },
+                {
+                  step: "4",
+                  title: "Convert the Lead",
+                  desc: "After the meeting, you determine that Oceanview HOA is a great fit for our services. You convert the lead, which automatically creates an Account for Oceanview HOA, a Contact for Sarah Chen, and an Opportunity for the water damage mitigation and reconstruction project."
+                },
+                {
+                  step: "5",
+                  title: "Create a Property Record",
+                  desc: "Since this is a property-based project, you create a new Property record for the Oceanview HOA building. You link it to the Oceanview HOA account and add all the relevant details about the property."
+                },
+                {
+                  step: "6",
+                  title: "Add Service Products to the Opportunity",
+                  desc: "You open the opportunity and add the specific services that Oceanview HOA needs: \"Water Testing,\" \"Power Washing,\" \"Duct Cleaning,\" and \"Reconstruction.\""
+                },
+                {
+                  step: "7",
+                  title: "Move the Opportunity Through the Pipeline",
+                  desc: "Over the next few weeks, you work with Sarah to develop a proposal. You move the opportunity through the stages: Qualification → Needs Analysis → Proposal/Price Quote → Negotiation/Review → Closed Won!"
+                },
+                {
+                  step: "8",
+                  title: "Deliver Great Service",
+                  desc: "Now that you've won the deal, your operations team takes over to deliver the services. Throughout the project, you continue to log your calls and meetings with Sarah."
+                },
+                {
+                  step: "9",
+                  title: "Build a Long-Term Relationship",
+                  desc: "After the project is complete, Sarah is thrilled with the work. You update the Oceanview HOA account to mark them as a \"Current Mitigation Client\" and a \"Current Emergency Client.\" You stay in touch with Sarah, and she becomes a valuable long-term client who refers you to other HOAs in the area."
+                }
+              ].map((item) => (
+                <Card key={item.step}>
+                  <CardContent className="flex gap-4 pt-6">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold text-sm">
+                      {item.step}
+                    </div>
+                    <div>
+                      <h4 className="font-semibold mb-2">{item.title}</h4>
+                      <p className="text-sm text-muted-foreground">{item.desc}</p>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </section>
+
+          {/* Best Practices */}
+          <section id="best-practices" className="mb-16">
+            <h2 className="text-3xl font-bold mb-6">Best Practices for Success</h2>
+            <p className="mb-6 text-muted-foreground">
+              Here are some tips to help you get the most out of the CRM:
+            </p>
+
+            <div className="space-y-4">
+              {[
+                {
+                  title: "Log Every Interaction",
+                  desc: "Make it a habit to log every call and meeting in the CRM. This creates a complete history of your interactions with each client, which is invaluable for providing great service and staying organized."
+                },
+                {
+                  title: "Keep Your Opportunities Up-to-Date",
+                  desc: "Make sure to update the stage of your opportunities regularly. This helps the entire team understand where each deal is in the pipeline and what needs to be done to move it forward."
+                },
+                {
+                  title: "Use the Custom Fields",
+                  desc: "We've added custom fields to help you capture the information that's most important to our business. Make sure to fill them out! They're there to make your life easier."
+                },
+                {
+                  title: "Link Everything Together",
+                  desc: "Always link your activities (calls and meetings) to the relevant lead, account, contact, or opportunity. This creates a complete picture of your relationship with each client."
+                },
+                {
+                  title: "Stay Organized",
+                  desc: "Use the filters and search features to stay organized. You can create custom views to see only the leads or opportunities that are most relevant to you."
+                },
+                {
+                  title: "Ask for Help",
+                  desc: "If you have any questions about how to use the CRM, don't hesitate to ask! We're all in this together, and we want to make sure everyone is set up for success."
+                }
+              ].map((practice, index) => (
+                <Card key={index}>
+                  <CardContent className="flex gap-4 pt-6">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary font-bold text-sm">
+                      {index + 1}
+                    </div>
+                    <div>
+                      <h4 className="font-semibold mb-2">{practice.title}</h4>
+                      <p className="text-sm text-muted-foreground">{practice.desc}</p>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </section>
+
+          {/* Conclusion */}
+          <section className="mb-16">
+            <Card className="bg-primary text-primary-foreground">
+              <CardContent className="pt-6">
+                <h2 className="text-2xl font-bold mb-4">You're Ready to Go!</h2>
+                <p className="mb-4">
+                  Congratulations! You now have a solid understanding of how to use the Trace Restoration CRM to manage your sales process from start to finish. 
+                  This system is designed to be your partner in success, helping you stay organized, build strong relationships, and close more deals.
+                </p>
+                <p className="mb-4">
+                  Remember, the CRM is only as good as the information you put into it. By logging your activities, keeping your records up-to-date, 
+                  and using the custom features we've built, you'll be able to provide exceptional service to your clients and drive growth for Trace Restoration.
+                </p>
+                <p className="font-semibold">
+                  Now, let's get out there and make some magic happen!
+                </p>
+              </CardContent>
+            </Card>
+          </section>
+
+          {/* Questions */}
+          <section className="mb-16">
+            <Card>
+              <CardContent className="pt-6 text-center">
+                <p className="text-sm text-muted-foreground">
+                  <strong>Questions?</strong> Reach out to your CRM administrator or the management team. We're here to help!
+                </p>
+              </CardContent>
+            </Card>
+          </section>
+        </main>
+      </div>
     </div>
   );
 }
