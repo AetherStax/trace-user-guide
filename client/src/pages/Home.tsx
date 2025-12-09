@@ -410,6 +410,10 @@ export default function Home() {
                   </li>
                   <li className="flex items-center gap-2">
                     <div className="h-2 w-2 rounded-full bg-primary" />
+                    Reconstruction
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <div className="h-2 w-2 rounded-full bg-primary" />
                     Emergency
                   </li>
                   <li className="flex items-center gap-2">
