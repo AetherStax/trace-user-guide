@@ -15,7 +15,8 @@ import {
   X,
   ChevronRight,
   Download,
-  Loader2
+  Loader2,
+  ChevronDown
 } from "lucide-react";
 import html2pdf from "html2pdf.js";
 import { toast } from "sonner";
@@ -26,17 +27,69 @@ export default function Home() {
   const [isExporting, setIsExporting] = useState(false);
 
   const sections = [
-    { id: "intro", title: "Welcome", icon: HomeIcon },
-    { id: "overview", title: "Sales Journey Overview", icon: Target },
-    { id: "leads", title: "1. Leads", icon: Users },
-    { id: "accounts", title: "2. Accounts & Contacts", icon: Building2 },
-    { id: "opportunities", title: "3. Opportunities", icon: Target },
-    { id: "properties", title: "4. Properties", icon: Building2 },
-    { id: "rfps", title: "5. RFPs", icon: FileText },
-    { id: "activities", title: "6. Activities", icon: Phone },
-    { id: "services", title: "7. Service Products", icon: Package },
+    { id: "intro", title: "CRM Guide", icon: HomeIcon },
+    { id: "overview", title: "Sales Journey", icon: Target },
+    { id: "leads", title: "Leads", icon: Users },
+    { id: "accounts", title: "Accounts & Contacts", icon: Building2 },
+    { id: "opportunities", title: "Opportunities", icon: Target },
+    { id: "properties", title: "Properties", icon: Building2 },
+    { id: "rfps", title: "RFPs", icon: FileText },
+    { id: "activities", title: "Activities", icon: Phone },
+    { id: "services", title: "Service Products", icon: Package },
     { id: "scenario", title: "Real-World Scenario", icon: BookOpen },
     { id: "best-practices", title: "Best Practices", icon: ChevronRight },
+  ];
+
+  const journeySteps = [
+    { 
+      num: 1, 
+      title: "Leads", 
+      desc: "New prospects and potential clients start here",
+      icon: Users,
+      color: "from-blue-500 to-blue-600"
+    },
+    { 
+      num: 2, 
+      title: "Accounts & Contacts", 
+      desc: "Companies and people you work with",
+      icon: Building2,
+      color: "from-teal-500 to-teal-600"
+    },
+    { 
+      num: 3, 
+      title: "Opportunities", 
+      desc: "Track deals from qualification to close",
+      icon: Target,
+      color: "from-orange-500 to-orange-600"
+    },
+    { 
+      num: 4, 
+      title: "Properties", 
+      desc: "Manage physical properties you service",
+      icon: HomeIcon,
+      color: "from-purple-500 to-purple-600"
+    },
+    { 
+      num: 5, 
+      title: "Activities", 
+      desc: "Log calls and meetings with clients",
+      icon: Phone,
+      color: "from-pink-500 to-pink-600"
+    },
+    { 
+      num: 6, 
+      title: "Service Products", 
+      desc: "Your catalog of restoration services",
+      icon: Package,
+      color: "from-indigo-500 to-indigo-600"
+    },
+    { 
+      num: 7, 
+      title: "RFPs", 
+      desc: "Track requests for proposals",
+      icon: FileText,
+      color: "from-cyan-500 to-cyan-600"
+    },
   ];
 
   useEffect(() => {
@@ -214,11 +267,25 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <header className="sticky top-0 z-40 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-16 items-center justify-between">
-          <div className="flex items-center gap-2">
-            <BookOpen className="h-6 w-6 text-primary" />
-            <h1 className="text-xl font-bold">Trace Restoration BDM Guide</h1>
+          <div className="flex items-center gap-3">
+            <img src="/trace-logo.svg" alt="Trace Restoration" className="h-8" />
+          </div>
+          <div className="hidden md:flex items-center gap-1">
+            {sections.slice(0, 7).map((section) => (
+              <button
+                key={section.id}
+                onClick={() => scrollToSection(section.id)}
+                className={`px-4 py-2 text-sm font-medium rounded-lg transition-colors ${
+                  activeSection === section.id
+                    ? "text-primary"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {section.title}
+              </button>
+            ))}
           </div>
           <div className="flex items-center gap-2">
             <Button
@@ -226,7 +293,7 @@ export default function Home() {
               size="sm"
               onClick={exportToPDF}
               disabled={isExporting}
-              className="hidden sm:flex"
+              className="hidden sm:flex bg-primary hover:bg-primary/90"
             >
               {isExporting ? (
                 <Loader2 className="h-4 w-4 mr-2 animate-spin" />
@@ -247,12 +314,116 @@ export default function Home() {
         </div>
       </header>
 
+      {/* Mobile Menu */}
+      {mobileMenuOpen && (
+        <div className="fixed inset-0 top-16 z-30 bg-background md:hidden">
+          <nav className="container py-6 space-y-2">
+            {sections.map((section) => {
+              const Icon = section.icon;
+              return (
+                <button
+                  key={section.id}
+                  onClick={() => scrollToSection(section.id)}
+                  className={`flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition-colors ${
+                    activeSection === section.id
+                      ? "bg-primary text-primary-foreground"
+                      : "hover:bg-accent"
+                  }`}
+                >
+                  <Icon className="h-5 w-5" />
+                  {section.title}
+                </button>
+              );
+            })}
+          </nav>
+        </div>
+      )}
+
+      {/* Hero Section */}
+      <section id="intro" className="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-card/50" />
+        <div className="container relative z-10 text-center py-20">
+          <img 
+            src="/trace-logo.svg" 
+            alt="Trace Restoration" 
+            className="h-16 mx-auto mb-8 opacity-90"
+          />
+          <h1 className="text-5xl md:text-6xl font-bold mb-6">
+            Welcome to Your New
+            <br />
+            <span className="text-primary">Zoho CRM</span>
+          </h1>
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
+            Your trusted sidekick for managing the complete sales journey—from lead to loyal customer.
+          </p>
+          <p className="text-sm text-muted-foreground mb-12">
+            BDM User Guide
+          </p>
+          <Button 
+            size="lg" 
+            onClick={() => scrollToSection('overview')}
+            className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-6 text-lg rounded-full"
+          >
+            Explore the Journey
+            <ChevronDown className="ml-2 h-5 w-5" />
+          </Button>
+        </div>
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+          <ChevronDown className="h-6 w-6 text-muted-foreground" />
+        </div>
+      </section>
+
+      {/* Sales Journey Overview */}
+      <section id="overview" className="py-20 bg-card/30">
+        <div className="container">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-4">The Sales Journey</h2>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              Your CRM is the map. Here's the path from prospect to loyal customer.
+            </p>
+            <div className="w-24 h-1 bg-primary mx-auto mt-6" />
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            {journeySteps.map((step) => {
+              const Icon = step.icon;
+              return (
+                <Card 
+                  key={step.num}
+                  className="relative overflow-hidden border-border/50 hover:border-primary/50 transition-all duration-300 hover:shadow-lg hover:shadow-primary/10 group cursor-pointer"
+                  onClick={() => scrollToSection(step.title.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-'))}
+                >
+                  <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
+                    <span className="text-primary font-bold">{step.num}</span>
+                  </div>
+                  <CardContent className="pt-6 pb-6">
+                    <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${step.color} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
+                      <Icon className="h-7 w-7 text-white" />
+                    </div>
+                    <h3 className="text-xl font-semibold mb-2">{step.title}</h3>
+                    <p className="text-sm text-muted-foreground">{step.desc}</p>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+
+          <Card className="max-w-4xl mx-auto mt-12 bg-card/50 border-primary/20">
+            <CardContent className="pt-8 pb-8 text-center">
+              <h3 className="text-2xl font-semibold mb-4">Ready to Start the Journey?</h3>
+              <p className="text-muted-foreground mb-6">
+                Each step builds on the last, creating a seamless flow from first contact to long-term relationship.
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Main Content with Sidebar */}
       <div className="container flex gap-8 py-8">
         {/* Sidebar Navigation */}
         <aside
-          className={`${
-            mobileMenuOpen ? "block" : "hidden"
-          } md:block fixed md:sticky top-16 left-0 z-30 h-[calc(100vh-4rem)] w-64 overflow-y-auto border-r bg-background p-4 md:top-16`}
+          className="hidden md:block sticky top-16 h-[calc(100vh-4rem)] w-64 overflow-y-auto border-r bg-background p-4"
         >
           <nav className="space-y-1">
             {sections.map((section) => {
@@ -277,54 +448,6 @@ export default function Home() {
 
         {/* Main Content */}
         <main id="pdf-content" className="flex-1 max-w-4xl">
-          {/* Introduction */}
-          <section id="intro" className="mb-16">
-            <div className="mb-8">
-              <h1 className="text-4xl font-bold mb-4">Welcome to the New Trace Restoration CRM!</h1>
-              <p className="text-lg text-muted-foreground">
-                Hello BDM Team! Welcome to your new and improved Zoho CRM, custom-built to make your sales process faster, smarter, and more efficient.
-              </p>
-            </div>
-            <Card className="bg-primary/5 border-primary/20">
-              <CardContent className="pt-6">
-                <p className="text-base">
-                  This guide will walk you through the complete sales journey, from a brand new lead to a happy, long-term customer. 
-                  We've designed this system to be your trusted sidekick, helping you focus on what you do best: building relationships and closing deals.
-                </p>
-              </CardContent>
-            </Card>
-          </section>
-
-          {/* Overview */}
-          <section id="overview" className="mb-16">
-            <h2 className="text-3xl font-bold mb-6">The Sales Journey: A Quick Overview</h2>
-            <p className="mb-6 text-muted-foreground">
-              Our sales process is a journey, and our CRM is the map. Here's the path we'll follow:
-            </p>
-            <div className="grid gap-4">
-              {[
-                { num: "1", title: "Leads", desc: "New prospects and potential clients start here." },
-                { num: "2", title: "Accounts & Contacts", desc: "Once qualified, leads become accounts (the companies) and contacts (the people)." },
-                { num: "3", title: "Opportunities", desc: "This is where we track the deals we're working on." },
-                { num: "4", title: "Properties", desc: "Our custom module for managing the properties we service." },
-                { num: "5", title: "Activities", desc: "Logging our calls and meetings to keep track of our interactions." },
-                { num: "6", title: "Service Products", desc: "Our catalog of restoration services." },
-                { num: "7", title: "RFPs", desc: "Tracking formal requests for proposals." },
-              ].map((step) => (
-                <Card key={step.num}>
-                  <CardContent className="flex items-start gap-4 pt-6">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold">
-                      {step.num}
-                    </div>
-                    <div>
-                      <h3 className="font-semibold mb-1">{step.title}</h3>
-                      <p className="text-sm text-muted-foreground">{step.desc}</p>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </section>
 
           {/* Leads Section */}
           <section id="leads" className="mb-16">
