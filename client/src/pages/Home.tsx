@@ -773,6 +773,113 @@ export default function Home() {
             </div>
           </section>
 
+          {/* Coming Soon: RouteIQ */}
+          <section id="coming-soon-routeiq" className="mb-16">
+            <div className="bg-gradient-to-br from-blue-600 to-cyan-500 rounded-2xl p-8 md:p-12 text-white">
+              <div className="text-center mb-8">
+                <div className="inline-block bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full text-sm font-semibold mb-4">
+                  COMING SOON
+                </div>
+                <h2 className="text-4xl md:text-5xl font-bold mb-4">Boost Your Sales with Location Intelligence</h2>
+                <p className="text-xl text-white/90 max-w-3xl mx-auto">
+                  We're implementing Zoho RouteIQ to revolutionize how our BDM team plans their day and travels to prospects and clients.
+                </p>
+              </div>
+
+              {/* Features Grid */}
+              <div className="grid md:grid-cols-2 gap-8 mb-12">
+                {/* Map Visualization */}
+                <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6">
+                  <h3 className="text-2xl font-bold mb-3">Map Visualization</h3>
+                  <p className="text-white/90 mb-4">
+                    Visualize your prospects on an interactive map to filter and prioritize them based on deal value, lead source, and more.
+                  </p>
+                  <img 
+                    src="/routeiq_map_visualization.webp" 
+                    alt="RouteIQ Map Visualization" 
+                    className="rounded-lg shadow-lg w-full"
+                  />
+                </div>
+
+                {/* Route Planning */}
+                <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6">
+                  <h3 className="text-2xl font-bold mb-3">Route Planning and Distribution</h3>
+                  <p className="text-white/90 mb-4">
+                    RouteIQ optimally distributes all your field visits, jobs, and deliveries among your team members to eliminate inefficient manual assignments.
+                  </p>
+                  <img 
+                    src="/routeiq_route_planning.webp" 
+                    alt="RouteIQ Route Planning" 
+                    className="rounded-lg shadow-lg w-full"
+                  />
+                </div>
+
+                {/* Progress Tracking */}
+                <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6">
+                  <h3 className="text-2xl font-bold mb-3">Route Progress Tracking</h3>
+                  <p className="text-white/90 mb-4">
+                    Visualize the progress made on your field team's routes and visits based on their check-ins and check-outs. RouteIQ calculates the mileage and time spent info as well.
+                  </p>
+                  <img 
+                    src="/routeiq_progress_tracking.webp" 
+                    alt="RouteIQ Progress Tracking" 
+                    className="rounded-lg shadow-lg w-full"
+                  />
+                </div>
+
+                {/* Reports and Dashboards */}
+                <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6">
+                  <h3 className="text-2xl font-bold mb-3">Route Reports and Dashboards</h3>
+                  <p className="text-white/90 mb-4">
+                    Get a clear view of your field team's performance with metrics like route status, completed visits, travel distance, duration, deviations, and more.
+                  </p>
+                  <img 
+                    src="/routeiq_dashboard.webp" 
+                    alt="RouteIQ Dashboard" 
+                    className="rounded-lg shadow-lg w-full"
+                  />
+                </div>
+              </div>
+
+              {/* Mobile App */}
+              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 text-center">
+                <h3 className="text-2xl font-bold mb-3">RouteIQ on the Go</h3>
+                <p className="text-white/90 mb-6 max-w-2xl mx-auto">
+                  Increase field productivity with RouteIQ's robust mobile apps with features like navigation, near me, check-in/out, and proof of delivery.
+                </p>
+                <div className="flex justify-center">
+                  <img 
+                    src="/routeiq_mobile.webp" 
+                    alt="RouteIQ Mobile App" 
+                    className="rounded-lg shadow-lg max-w-xs"
+                  />
+                </div>
+              </div>
+
+              {/* Benefits for BDMs */}
+              <div className="mt-8 bg-white/10 backdrop-blur-sm rounded-xl p-6">
+                <h3 className="text-2xl font-bold mb-4 text-center">What This Means for You</h3>
+                <div className="grid md:grid-cols-3 gap-6">
+                  <div className="text-center">
+                    <div className="text-4xl mb-2">⏱️</div>
+                    <h4 className="font-bold mb-2">Save Time</h4>
+                    <p className="text-white/90 text-sm">Optimize your daily routes and spend less time driving, more time selling</p>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-4xl mb-2">📍</div>
+                    <h4 className="font-bold mb-2">Smart Planning</h4>
+                    <p className="text-white/90 text-sm">See all prospects on a map and plan efficient multi-stop visits</p>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-4xl mb-2">📊</div>
+                    <h4 className="font-bold mb-2">Track Performance</h4>
+                    <p className="text-white/90 text-sm">Automatic mileage tracking and visit reports for better accountability</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
           {/* Best Practices */}
           <section id="best-practices" className="mb-16">
             <h2 className="text-3xl font-bold mb-6">Best Practices for Success</h2>
