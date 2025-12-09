@@ -14,17 +14,14 @@ import {
   Menu,
   X,
   ChevronRight,
-  Download,
-  Loader2,
   ChevronDown
 } from "lucide-react";
-import html2pdf from "html2pdf.js";
-import { toast } from "sonner";
 
 export default function Home() {
   const [activeSection, setActiveSection] = useState("intro");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isExporting, setIsExporting] = useState(false);
+  const [headerVisible, setHeaderVisible] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
 
   const sections = [
     { id: "intro", title: "CRM Guide", icon: HomeIcon },
@@ -94,7 +91,25 @@ export default function Home() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollPosition = window.scrollY + 100;
+      const currentScrollY = window.scrollY;
+      
+      // Auto-hide header on mobile when scrolling down
+      if (window.innerWidth < 768) {
+        if (currentScrollY > lastScrollY && currentScrollY > 100) {
+          // Scrolling down
+          setHeaderVisible(false);
+        } else if (currentScrollY < lastScrollY) {
+          // Scrolling up
+          setHeaderVisible(true);
+        }
+      } else {
+        setHeaderVisible(true);
+      }
+      
+      setLastScrollY(currentScrollY);
+
+      // Active section detection
+      const scrollPosition = currentScrollY + 100;
       
       for (const section of sections) {
         const element = document.getElementById(section.id);
@@ -110,7 +125,7 @@ export default function Home() {
 
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [lastScrollY]);
 
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
@@ -120,154 +135,16 @@ export default function Home() {
     }
   };
 
-  const exportToPDF = async () => {
-    setIsExporting(true);
-    toast.info("Generating PDF... This may take a moment.");
+  // PDF export function removed
 
-    // Create temporary style element to override OKLCH colors with RGB
-    const tempStyle = document.createElement('style');
-    tempStyle.id = 'pdf-color-override';
-    tempStyle.textContent = `
-      /* Page break rules for PDF */
-      @media print {
-        img {
-          page-break-inside: avoid;
-          page-break-before: auto;
-          page-break-after: auto;
-          display: block;
-          max-width: 100%;
-        }
-        h2, h3 {
-          page-break-after: avoid;
-          page-break-inside: avoid;
-        }
-        .screenshot-container {
-          page-break-inside: avoid;
-          margin-bottom: 2rem;
-        }
-        section {
-          page-break-inside: avoid;
-        }
-      }
-      
-      :root {
-        --background: 255 255 255 !important;
-        --foreground: 28 28 31 !important;
-        --card: 255 255 255 !important;
-        --card-foreground: 28 28 31 !important;
-        --popover: 255 255 255 !important;
-        --popover-foreground: 28 28 31 !important;
-        --primary: 37 99 235 !important;
-        --primary-foreground: 255 255 255 !important;
-        --secondary: 244 244 245 !important;
-        --secondary-foreground: 28 28 31 !important;
-        --muted: 244 244 245 !important;
-        --muted-foreground: 113 113 122 !important;
-        --accent: 244 244 245 !important;
-        --accent-foreground: 28 28 31 !important;
-        --destructive: 239 68 68 !important;
-        --destructive-foreground: 255 255 255 !important;
-        --border: 228 228 231 !important;
-        --input: 228 228 231 !important;
-        --ring: 37 99 235 !important;
-      }
-      #pdf-content * {
-        background-color: rgb(var(--background)) !important;
-        color: rgb(var(--foreground)) !important;
-      }
-      #pdf-content .bg-primary {
-        background-color: rgb(var(--primary)) !important;
-        color: rgb(var(--primary-foreground)) !important;
-      }
-      #pdf-content .bg-card {
-        background-color: rgb(var(--card)) !important;
-        color: rgb(var(--card-foreground)) !important;
-      }
-      #pdf-content .bg-accent {
-        background-color: rgb(var(--accent)) !important;
-        color: rgb(var(--accent-foreground)) !important;
-      }
-      #pdf-content .text-primary {
-        color: rgb(var(--primary)) !important;
-      }
-      #pdf-content .text-muted-foreground {
-        color: rgb(var(--muted-foreground)) !important;
-      }
-      #pdf-content .border {
-        border-color: rgb(var(--border)) !important;
-      }
-      
-      /* Ensure screenshots don't split across pages */
-      #pdf-content img {
-        page-break-inside: avoid !important;
-        page-break-before: auto !important;
-        page-break-after: auto !important;
-        display: block !important;
-        margin: 1rem 0 !important;
-      }
-      
-      #pdf-content h2 {
-        page-break-after: avoid !important;
-        margin-top: 2rem !important;
-      }
-      
-      #pdf-content h3 {
-        page-break-after: avoid !important;
-        margin-top: 1.5rem !important;
-      }
-      
-      #pdf-content .screenshot-section {
-        page-break-inside: avoid !important;
-        margin-bottom: 2rem !important;
-      }
-    `;
 
-    try {
-      const element = document.getElementById("pdf-content");
-      if (!element) {
-        toast.error("Content not found");
-        return;
-      }
-
-      // Add temporary styles
-      document.head.appendChild(tempStyle);
-      
-      // Wait for styles to apply
-      await new Promise(resolve => setTimeout(resolve, 100));
-
-      const opt: any = {
-        margin: [0.5, 0.5, 0.5, 0.5],
-        filename: "Trace_Restoration_BDM_User_Guide.pdf",
-        image: { type: "jpeg", quality: 0.98 },
-        html2canvas: { 
-          scale: 2, 
-          useCORS: true, 
-          logging: false,
-          backgroundColor: '#ffffff'
-        },
-        jsPDF: { unit: "in", format: "letter", orientation: "portrait" },
-      };
-
-      await html2pdf().set(opt).from(element).save();
-      
-      toast.success("PDF downloaded successfully!");
-    } catch (error) {
-      console.error("PDF export error:", error);
-      toast.error("Failed to generate PDF. Please try again.");
-    } finally {
-      // Remove temporary styles
-      const styleEl = document.getElementById('pdf-color-override');
-      if (styleEl) {
-        styleEl.remove();
-      }
-      setIsExporting(false);
-    }
-  };
 
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="sticky top-0 z-40 w-full border-b border-border/20 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/90 shadow-sm">
+      <header className={`sticky top-0 z-40 w-full border-b border-border/20 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/90 shadow-sm transition-transform duration-300 ${
+        headerVisible ? 'translate-y-0' : '-translate-y-full'
+      }`}>
         <div className="container flex h-16 items-center justify-between">
           <div className="flex items-center gap-3">
             <img src="/trace-logo.svg" alt="Trace Restoration" className="h-8" />
@@ -288,20 +165,6 @@ export default function Home() {
             ))}
           </div>
           <div className="flex items-center gap-2">
-            <Button
-              variant="default"
-              size="sm"
-              onClick={exportToPDF}
-              disabled={isExporting}
-              className="hidden md:flex bg-primary hover:bg-primary/90"
-            >
-              {isExporting ? (
-                <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-              ) : (
-                <Download className="h-4 w-4 mr-2" />
-              )}
-              Export PDF
-            </Button>
             <Button
               variant="ghost"
               size="icon"
@@ -344,7 +207,7 @@ export default function Home() {
         <div className="flex items-center justify-around px-2 py-3">
           <button
             onClick={() => scrollToSection('intro')}
-            className={`flex flex-col items-center gap-1 px-3 py-1 rounded-lg transition-colors ${
+            className={`flex flex-col items-center gap-1 px-4 py-1 rounded-lg transition-colors ${
               activeSection === 'intro' ? 'text-primary' : 'text-slate-600'
             }`}
           >
@@ -353,7 +216,7 @@ export default function Home() {
           </button>
           <button
             onClick={() => scrollToSection('overview')}
-            className={`flex flex-col items-center gap-1 px-3 py-1 rounded-lg transition-colors ${
+            className={`flex flex-col items-center gap-1 px-4 py-1 rounded-lg transition-colors ${
               activeSection === 'overview' ? 'text-primary' : 'text-slate-600'
             }`}
           >
@@ -362,22 +225,10 @@ export default function Home() {
           </button>
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="flex flex-col items-center gap-1 px-3 py-1 rounded-lg transition-colors text-slate-600"
+            className="flex flex-col items-center gap-1 px-4 py-1 rounded-lg transition-colors text-slate-600"
           >
             <Menu className="h-5 w-5" />
             <span className="text-xs font-medium">Menu</span>
-          </button>
-          <button
-            onClick={exportToPDF}
-            disabled={isExporting}
-            className="flex flex-col items-center gap-1 px-3 py-1 rounded-lg transition-colors text-slate-600 disabled:opacity-50"
-          >
-            {isExporting ? (
-              <Loader2 className="h-5 w-5 animate-spin" />
-            ) : (
-              <Download className="h-5 w-5" />
-            )}
-            <span className="text-xs font-medium">PDF</span>
           </button>
         </div>
       </nav>
