@@ -35,8 +35,8 @@ export default function Home() {
     { id: "activities", title: "Activities", icon: Phone },
     { id: "services", title: "Service Products", icon: Package },
     { id: "scenario", title: "Real-World Scenario", icon: BookOpen },
-    { id: "best-practices", title: "Best Practices", icon: ChevronRight },
     { id: "coming-soon-routeiq", title: "Coming Soon: RouteIQ", icon: MapPin },
+    { id: "best-practices", title: "Best Practices", icon: ChevronRight },
   ];
 
   const journeySteps = [
