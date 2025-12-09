@@ -13,12 +13,17 @@ import {
   Package,
   Menu,
   X,
-  ChevronRight
+  ChevronRight,
+  Download,
+  Loader2
 } from "lucide-react";
+import html2pdf from "html2pdf.js";
+import { toast } from "sonner";
 
 export default function Home() {
   const [activeSection, setActiveSection] = useState("intro");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isExporting, setIsExporting] = useState(false);
 
   const sections = [
     { id: "intro", title: "Welcome", icon: HomeIcon },
@@ -62,6 +67,35 @@ export default function Home() {
     }
   };
 
+  const exportToPDF = async () => {
+    setIsExporting(true);
+    toast.info("Generating PDF... This may take a moment.");
+
+    try {
+      const element = document.getElementById("pdf-content");
+      if (!element) {
+        toast.error("Content not found");
+        return;
+      }
+
+      const opt: any = {
+        margin: [0.5, 0.5, 0.5, 0.5],
+        filename: "Trace_Restoration_BDM_User_Guide.pdf",
+        image: { type: "jpeg", quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true, logging: false },
+        jsPDF: { unit: "in", format: "letter", orientation: "portrait" },
+      };
+
+      await html2pdf().set(opt).from(element).save();
+      toast.success("PDF downloaded successfully!");
+    } catch (error) {
+      console.error("PDF export error:", error);
+      toast.error("Failed to generate PDF. Please try again.");
+    } finally {
+      setIsExporting(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
@@ -71,14 +105,30 @@ export default function Home() {
             <BookOpen className="h-6 w-6 text-primary" />
             <h1 className="text-xl font-bold">Trace Restoration BDM Guide</h1>
           </div>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="md:hidden"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          >
-            {mobileMenuOpen ? <X /> : <Menu />}
-          </Button>
+          <div className="flex items-center gap-2">
+            <Button
+              variant="default"
+              size="sm"
+              onClick={exportToPDF}
+              disabled={isExporting}
+              className="hidden sm:flex"
+            >
+              {isExporting ? (
+                <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+              ) : (
+                <Download className="h-4 w-4 mr-2" />
+              )}
+              Export PDF
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="md:hidden"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            >
+              {mobileMenuOpen ? <X /> : <Menu />}
+            </Button>
+          </div>
         </div>
       </header>
 
@@ -111,7 +161,7 @@ export default function Home() {
         </aside>
 
         {/* Main Content */}
-        <main className="flex-1 max-w-4xl">
+        <main id="pdf-content" className="flex-1 max-w-4xl">
           {/* Introduction */}
           <section id="intro" className="mb-16">
             <div className="mb-8">
