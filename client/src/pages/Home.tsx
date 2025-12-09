@@ -14,7 +14,8 @@ import {
   Menu,
   X,
   ChevronRight,
-  ChevronDown
+  ChevronDown,
+  MapPin
 } from "lucide-react";
 
 export default function Home() {
@@ -35,6 +36,7 @@ export default function Home() {
     { id: "services", title: "Service Products", icon: Package },
     { id: "scenario", title: "Real-World Scenario", icon: BookOpen },
     { id: "best-practices", title: "Best Practices", icon: ChevronRight },
+    { id: "coming-soon-routeiq", title: "Coming Soon: RouteIQ", icon: MapPin },
   ];
 
   const journeySteps = [
