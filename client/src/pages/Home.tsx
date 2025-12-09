@@ -293,7 +293,7 @@ export default function Home() {
               size="sm"
               onClick={exportToPDF}
               disabled={isExporting}
-              className="hidden sm:flex bg-primary hover:bg-primary/90"
+              className="hidden md:flex bg-primary hover:bg-primary/90"
             >
               {isExporting ? (
                 <Loader2 className="h-4 w-4 mr-2 animate-spin" />
@@ -314,9 +314,9 @@ export default function Home() {
         </div>
       </header>
 
-      {/* Mobile Menu */}
+      {/* Mobile Menu Overlay */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 top-16 z-30 bg-background md:hidden">
+        <div className="fixed inset-0 top-16 z-30 bg-background/95 backdrop-blur md:hidden overflow-y-auto pb-20">
           <nav className="container py-6 space-y-2">
             {sections.map((section) => {
               const Icon = section.icon;
@@ -338,6 +338,49 @@ export default function Home() {
           </nav>
         </div>
       )}
+
+      {/* Mobile Bottom Navigation */}
+      <nav className="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-border/20 shadow-lg md:hidden">
+        <div className="flex items-center justify-around px-2 py-3">
+          <button
+            onClick={() => scrollToSection('intro')}
+            className={`flex flex-col items-center gap-1 px-3 py-1 rounded-lg transition-colors ${
+              activeSection === 'intro' ? 'text-primary' : 'text-slate-600'
+            }`}
+          >
+            <HomeIcon className="h-5 w-5" />
+            <span className="text-xs font-medium">Home</span>
+          </button>
+          <button
+            onClick={() => scrollToSection('overview')}
+            className={`flex flex-col items-center gap-1 px-3 py-1 rounded-lg transition-colors ${
+              activeSection === 'overview' ? 'text-primary' : 'text-slate-600'
+            }`}
+          >
+            <Target className="h-5 w-5" />
+            <span className="text-xs font-medium">Journey</span>
+          </button>
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="flex flex-col items-center gap-1 px-3 py-1 rounded-lg transition-colors text-slate-600"
+          >
+            <Menu className="h-5 w-5" />
+            <span className="text-xs font-medium">Menu</span>
+          </button>
+          <button
+            onClick={exportToPDF}
+            disabled={isExporting}
+            className="flex flex-col items-center gap-1 px-3 py-1 rounded-lg transition-colors text-slate-600 disabled:opacity-50"
+          >
+            {isExporting ? (
+              <Loader2 className="h-5 w-5 animate-spin" />
+            ) : (
+              <Download className="h-5 w-5" />
+            )}
+            <span className="text-xs font-medium">PDF</span>
+          </button>
+        </div>
+      </nav>
 
       {/* Hero Section */}
       <section id="intro" className="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
