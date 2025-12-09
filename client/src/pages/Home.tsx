@@ -78,6 +78,42 @@ export default function Home() {
         return;
       }
 
+      // Clone the element to avoid modifying the original
+      const clonedElement = element.cloneNode(true) as HTMLElement;
+      
+      // Convert OKLCH colors to RGB for PDF compatibility
+      const convertOklchToRgb = (elem: HTMLElement) => {
+        const computedStyle = window.getComputedStyle(elem);
+        
+        // Get computed colors (browser converts OKLCH to RGB)
+        const bgColor = computedStyle.backgroundColor;
+        const textColor = computedStyle.color;
+        const borderColor = computedStyle.borderColor;
+        
+        // Apply the computed RGB values directly
+        if (bgColor && bgColor !== 'rgba(0, 0, 0, 0)') {
+          elem.style.backgroundColor = bgColor;
+        }
+        if (textColor) {
+          elem.style.color = textColor;
+        }
+        if (borderColor) {
+          elem.style.borderColor = borderColor;
+        }
+        
+        // Recursively process children
+        Array.from(elem.children).forEach(child => {
+          convertOklchToRgb(child as HTMLElement);
+        });
+      };
+      
+      convertOklchToRgb(clonedElement);
+      
+      // Temporarily add to DOM for rendering
+      clonedElement.style.position = 'absolute';
+      clonedElement.style.left = '-9999px';
+      document.body.appendChild(clonedElement);
+
       const opt: any = {
         margin: [0.5, 0.5, 0.5, 0.5],
         filename: "Trace_Restoration_BDM_User_Guide.pdf",
@@ -86,7 +122,11 @@ export default function Home() {
         jsPDF: { unit: "in", format: "letter", orientation: "portrait" },
       };
 
-      await html2pdf().set(opt).from(element).save();
+      await html2pdf().set(opt).from(clonedElement).save();
+      
+      // Remove cloned element
+      document.body.removeChild(clonedElement);
+      
       toast.success("PDF downloaded successfully!");
     } catch (error) {
       console.error("PDF export error:", error);
