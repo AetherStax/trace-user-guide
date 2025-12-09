@@ -75,6 +75,28 @@ export default function Home() {
     const tempStyle = document.createElement('style');
     tempStyle.id = 'pdf-color-override';
     tempStyle.textContent = `
+      /* Page break rules for PDF */
+      @media print {
+        img {
+          page-break-inside: avoid;
+          page-break-before: auto;
+          page-break-after: auto;
+          display: block;
+          max-width: 100%;
+        }
+        h2, h3 {
+          page-break-after: avoid;
+          page-break-inside: avoid;
+        }
+        .screenshot-container {
+          page-break-inside: avoid;
+          margin-bottom: 2rem;
+        }
+        section {
+          page-break-inside: avoid;
+        }
+      }
+      
       :root {
         --background: 255 255 255 !important;
         --foreground: 28 28 31 !important;
@@ -120,6 +142,30 @@ export default function Home() {
       }
       #pdf-content .border {
         border-color: rgb(var(--border)) !important;
+      }
+      
+      /* Ensure screenshots don't split across pages */
+      #pdf-content img {
+        page-break-inside: avoid !important;
+        page-break-before: auto !important;
+        page-break-after: auto !important;
+        display: block !important;
+        margin: 1rem 0 !important;
+      }
+      
+      #pdf-content h2 {
+        page-break-after: avoid !important;
+        margin-top: 2rem !important;
+      }
+      
+      #pdf-content h3 {
+        page-break-after: avoid !important;
+        margin-top: 1.5rem !important;
+      }
+      
+      #pdf-content .screenshot-section {
+        page-break-inside: avoid !important;
+        margin-bottom: 2rem !important;
       }
     `;
 
@@ -288,25 +334,29 @@ export default function Home() {
               Your goal with a lead is to qualify them and see if there's a real opportunity to work together.
             </p>
 
-            <h3 className="text-2xl font-semibold mb-4">The Leads List View</h3>
-            <p className="mb-4 text-muted-foreground">
-              When you click on the "Leads" module, you'll see a list of all your leads. You can easily see the lead's name, company, email, phone number, and lead source.
-            </p>
-            <img 
-              src="/screenshots/02_leads_list.webp" 
-              alt="Leads List View" 
-              className="w-full rounded-lg border shadow-sm mb-8"
-            />
+            <div className="screenshot-section">
+              <h3 className="text-2xl font-semibold mb-4">The Leads List View</h3>
+              <p className="mb-4 text-muted-foreground">
+                When you click on the "Leads" module, you'll see a list of all your leads. You can easily see the lead's name, company, email, phone number, and lead source.
+              </p>
+              <img 
+                src="/screenshots/02_leads_list.webp" 
+                alt="Leads List View" 
+                className="w-full rounded-lg border shadow-sm mb-8"
+              />
+            </div>
 
-            <h3 className="text-2xl font-semibold mb-4">A Closer Look at a Lead</h3>
-            <p className="mb-4 text-muted-foreground">
-              Let's take a look at a sample lead, <strong>Karen Jaimes</strong> from <strong>Riviera Property Management</strong>.
-            </p>
-            <img 
-              src="/screenshots/03_lead_detail.webp" 
-              alt="Lead Detail Page" 
-              className="w-full rounded-lg border shadow-sm mb-6"
-            />
+            <div className="screenshot-section">
+              <h3 className="text-2xl font-semibold mb-4">A Closer Look at a Lead</h3>
+              <p className="mb-4 text-muted-foreground">
+                Let's take a look at a sample lead, <strong>Karen Jaimes</strong> from <strong>Riviera Property Management</strong>.
+              </p>
+              <img 
+                src="/screenshots/03_lead_detail.webp" 
+                alt="Lead Detail Page" 
+                className="w-full rounded-lg border shadow-sm mb-6"
+              />
+            </div>
 
             <Card className="mb-6">
               <CardContent className="pt-6">
@@ -354,15 +404,17 @@ export default function Home() {
               This is where we manage our ongoing relationships with clients.
             </p>
 
-            <h3 className="text-2xl font-semibold mb-4">Accounts: The Companies We Work With</h3>
-            <p className="mb-4 text-muted-foreground">
-              An Account represents a company we do business with, like a property management firm, an HOA, or an insurance company.
-            </p>
-            <img 
-              src="/screenshots/04_accounts_list.webp" 
-              alt="Accounts List View" 
-              className="w-full rounded-lg border shadow-sm mb-6"
-            />
+            <div className="screenshot-section">
+              <h3 className="text-2xl font-semibold mb-4">Accounts: The Companies We Work With</h3>
+              <p className="mb-4 text-muted-foreground">
+                An Account represents a company we do business with, like a property management firm, an HOA, or an insurance company.
+              </p>
+              <img 
+                src="/screenshots/04_accounts_list.webp" 
+                alt="Accounts List View" 
+                className="w-full rounded-lg border shadow-sm mb-6"
+              />
+            </div>
 
             <Card className="mb-8">
               <CardContent className="pt-6">
@@ -387,15 +439,17 @@ export default function Home() {
               </CardContent>
             </Card>
 
-            <h3 className="text-2xl font-semibold mb-4">Contacts: The People We Know</h3>
-            <p className="mb-4 text-muted-foreground">
-              A Contact is an individual person associated with an Account. We've renamed the "Contacts" module to <strong>"Account Contacts"</strong> to make it clear that every contact should be linked to an account.
-            </p>
-            <img 
-              src="/screenshots/08_account_contacts_list.webp" 
-              alt="Account Contacts List View" 
-              className="w-full rounded-lg border shadow-sm"
-            />
+            <div className="screenshot-section">
+              <h3 className="text-2xl font-semibold mb-4">Contacts: The People We Know</h3>
+              <p className="mb-4 text-muted-foreground">
+                A Contact is an individual person associated with an Account. We've renamed the "Contacts" module to <strong>"Account Contacts"</strong> to make it clear that every contact should be linked to an account.
+              </p>
+              <img 
+                src="/screenshots/08_account_contacts_list.webp" 
+                alt="Account Contacts List View" 
+                className="w-full rounded-lg border shadow-sm"
+              />
+            </div>
           </section>
 
           {/* Opportunities Section */}
@@ -405,12 +459,14 @@ export default function Home() {
               An <strong>Opportunity</strong> represents a potential sale. This is where you track the progress of a deal from the initial conversation to the final handshake.
             </p>
 
-            <h3 className="text-2xl font-semibold mb-4">The Opportunities List View</h3>
-            <img 
-              src="/screenshots/05_opportunities_list.webp" 
-              alt="Opportunities List View" 
-              className="w-full rounded-lg border shadow-sm mb-6"
-            />
+            <div className="screenshot-section">
+              <h3 className="text-2xl font-semibold mb-4">The Opportunities List View</h3>
+              <img 
+                src="/screenshots/05_opportunities_list.webp" 
+                alt="Opportunities List View" 
+                className="w-full rounded-lg border shadow-sm mb-6"
+              />
+            </div>
 
             <Card>
               <CardContent className="pt-6">
@@ -468,12 +524,14 @@ export default function Home() {
               This is a key part of our business, and this module is designed to make it easy to track all the important details.
             </p>
 
-            <h3 className="text-2xl font-semibold mb-4">The Properties List View</h3>
-            <img 
-              src="/screenshots/06_properties_list.webp" 
-              alt="Properties List View" 
-              className="w-full rounded-lg border shadow-sm mb-6"
-            />
+            <div className="screenshot-section">
+              <h3 className="text-2xl font-semibold mb-4">The Properties List View</h3>
+              <img 
+                src="/screenshots/06_properties_list.webp" 
+                alt="Properties List View" 
+                className="w-full rounded-lg border shadow-sm mb-6"
+              />
+            </div>
 
             <Card>
               <CardContent className="pt-6">
@@ -518,11 +576,13 @@ export default function Home() {
               This is a great way to manage the RFP process from start to finish.
             </p>
 
-            <img 
-              src="/screenshots/07_rfps_empty.webp" 
-              alt="RFPs Module" 
-              className="w-full rounded-lg border shadow-sm mb-6"
-            />
+            <div className="screenshot-section">
+              <img 
+                src="/screenshots/07_rfps_empty.webp" 
+                alt="RFPs Module" 
+                className="w-full rounded-lg border shadow-sm mb-6"
+              />
+            </div>
 
             <Card>
               <CardContent className="pt-6">
@@ -542,25 +602,29 @@ export default function Home() {
               which is essential for staying organized and providing great service.
             </p>
 
-            <h3 className="text-2xl font-semibold mb-4">Calls: Tracking Your Phone Conversations</h3>
-            <p className="mb-4 text-muted-foreground">
-              Whenever you have a phone call with a lead, contact, or account, you should log it in the Calls module.
-            </p>
-            <img 
-              src="/screenshots/11_calls_list.webp" 
-              alt="Calls List View" 
-              className="w-full rounded-lg border shadow-sm mb-8"
-            />
+            <div className="screenshot-section">
+              <h3 className="text-2xl font-semibold mb-4">Calls: Tracking Your Phone Conversations</h3>
+              <p className="mb-4 text-muted-foreground">
+                Whenever you have a phone call with a lead, contact, or account, you should log it in the Calls module.
+              </p>
+              <img 
+                src="/screenshots/11_calls_list.webp" 
+                alt="Calls List View" 
+                className="w-full rounded-lg border shadow-sm mb-8"
+              />
+            </div>
 
-            <h3 className="text-2xl font-semibold mb-4">Meetings: Tracking Your Appointments</h3>
-            <p className="mb-4 text-muted-foreground">
-              When you schedule a meeting with a client or prospect, you should create it in the Meetings module.
-            </p>
-            <img 
-              src="/screenshots/12_meetings_list.webp" 
-              alt="Meetings List View" 
-              className="w-full rounded-lg border shadow-sm"
-            />
+            <div className="screenshot-section">
+              <h3 className="text-2xl font-semibold mb-4">Meetings: Tracking Your Appointments</h3>
+              <p className="mb-4 text-muted-foreground">
+                When you schedule a meeting with a client or prospect, you should create it in the Meetings module.
+              </p>
+              <img 
+                src="/screenshots/12_meetings_list.webp" 
+                alt="Meetings List View" 
+                className="w-full rounded-lg border shadow-sm"
+              />
+            </div>
           </section>
 
           {/* Service Products Section */}
@@ -571,11 +635,13 @@ export default function Home() {
               This makes it easy to add specific services to an opportunity, so we can track exactly what the client is interested in.
             </p>
 
-            <img 
-              src="/screenshots/10_service_products_list.webp" 
-              alt="Service Products List View" 
-              className="w-full rounded-lg border shadow-sm mb-6"
-            />
+            <div className="screenshot-section">
+              <img 
+                src="/screenshots/10_service_products_list.webp" 
+                alt="Service Products List View" 
+                className="w-full rounded-lg border shadow-sm mb-6"
+              />
+            </div>
 
             <Card>
               <CardContent className="pt-6">
