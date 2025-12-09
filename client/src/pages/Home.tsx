@@ -345,12 +345,13 @@ export default function Home() {
         <div className="container relative z-10 text-center py-20">
           <div className="relative inline-block mb-8">
             {/* Glow effect behind logo */}
-            <div className="absolute inset-0 blur-3xl opacity-30 bg-white rounded-full scale-150" />
-            <div className="absolute inset-0 blur-2xl opacity-20 bg-primary rounded-full scale-125" />
+            <div className="absolute inset-0 blur-[100px] opacity-80 bg-white rounded-full scale-[2.5]" />
+            <div className="absolute inset-0 blur-[80px] opacity-60 bg-primary rounded-full scale-[2]" />
+            <div className="absolute inset-0 blur-[60px] opacity-40 bg-white rounded-full scale-[1.5]" />
             <img 
               src="/trace-logo.svg" 
               alt="Trace Restoration" 
-              className="h-16 relative z-10"
+              className="h-16 relative z-10 drop-shadow-2xl"
             />
           </div>
           <h1 className="text-5xl md:text-6xl font-bold mb-6">
