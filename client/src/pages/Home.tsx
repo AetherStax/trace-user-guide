@@ -71,6 +71,58 @@ export default function Home() {
     setIsExporting(true);
     toast.info("Generating PDF... This may take a moment.");
 
+    // Create temporary style element to override OKLCH colors with RGB
+    const tempStyle = document.createElement('style');
+    tempStyle.id = 'pdf-color-override';
+    tempStyle.textContent = `
+      :root {
+        --background: 255 255 255 !important;
+        --foreground: 28 28 31 !important;
+        --card: 255 255 255 !important;
+        --card-foreground: 28 28 31 !important;
+        --popover: 255 255 255 !important;
+        --popover-foreground: 28 28 31 !important;
+        --primary: 37 99 235 !important;
+        --primary-foreground: 255 255 255 !important;
+        --secondary: 244 244 245 !important;
+        --secondary-foreground: 28 28 31 !important;
+        --muted: 244 244 245 !important;
+        --muted-foreground: 113 113 122 !important;
+        --accent: 244 244 245 !important;
+        --accent-foreground: 28 28 31 !important;
+        --destructive: 239 68 68 !important;
+        --destructive-foreground: 255 255 255 !important;
+        --border: 228 228 231 !important;
+        --input: 228 228 231 !important;
+        --ring: 37 99 235 !important;
+      }
+      #pdf-content * {
+        background-color: rgb(var(--background)) !important;
+        color: rgb(var(--foreground)) !important;
+      }
+      #pdf-content .bg-primary {
+        background-color: rgb(var(--primary)) !important;
+        color: rgb(var(--primary-foreground)) !important;
+      }
+      #pdf-content .bg-card {
+        background-color: rgb(var(--card)) !important;
+        color: rgb(var(--card-foreground)) !important;
+      }
+      #pdf-content .bg-accent {
+        background-color: rgb(var(--accent)) !important;
+        color: rgb(var(--accent-foreground)) !important;
+      }
+      #pdf-content .text-primary {
+        color: rgb(var(--primary)) !important;
+      }
+      #pdf-content .text-muted-foreground {
+        color: rgb(var(--muted-foreground)) !important;
+      }
+      #pdf-content .border {
+        border-color: rgb(var(--border)) !important;
+      }
+    `;
+
     try {
       const element = document.getElementById("pdf-content");
       if (!element) {
@@ -78,60 +130,37 @@ export default function Home() {
         return;
       }
 
-      // Clone the element to avoid modifying the original
-      const clonedElement = element.cloneNode(true) as HTMLElement;
+      // Add temporary styles
+      document.head.appendChild(tempStyle);
       
-      // Convert OKLCH colors to RGB for PDF compatibility
-      const convertOklchToRgb = (elem: HTMLElement) => {
-        const computedStyle = window.getComputedStyle(elem);
-        
-        // Get computed colors (browser converts OKLCH to RGB)
-        const bgColor = computedStyle.backgroundColor;
-        const textColor = computedStyle.color;
-        const borderColor = computedStyle.borderColor;
-        
-        // Apply the computed RGB values directly
-        if (bgColor && bgColor !== 'rgba(0, 0, 0, 0)') {
-          elem.style.backgroundColor = bgColor;
-        }
-        if (textColor) {
-          elem.style.color = textColor;
-        }
-        if (borderColor) {
-          elem.style.borderColor = borderColor;
-        }
-        
-        // Recursively process children
-        Array.from(elem.children).forEach(child => {
-          convertOklchToRgb(child as HTMLElement);
-        });
-      };
-      
-      convertOklchToRgb(clonedElement);
-      
-      // Temporarily add to DOM for rendering
-      clonedElement.style.position = 'absolute';
-      clonedElement.style.left = '-9999px';
-      document.body.appendChild(clonedElement);
+      // Wait for styles to apply
+      await new Promise(resolve => setTimeout(resolve, 100));
 
       const opt: any = {
         margin: [0.5, 0.5, 0.5, 0.5],
         filename: "Trace_Restoration_BDM_User_Guide.pdf",
         image: { type: "jpeg", quality: 0.98 },
-        html2canvas: { scale: 2, useCORS: true, logging: false },
+        html2canvas: { 
+          scale: 2, 
+          useCORS: true, 
+          logging: false,
+          backgroundColor: '#ffffff'
+        },
         jsPDF: { unit: "in", format: "letter", orientation: "portrait" },
       };
 
-      await html2pdf().set(opt).from(clonedElement).save();
-      
-      // Remove cloned element
-      document.body.removeChild(clonedElement);
+      await html2pdf().set(opt).from(element).save();
       
       toast.success("PDF downloaded successfully!");
     } catch (error) {
       console.error("PDF export error:", error);
       toast.error("Failed to generate PDF. Please try again.");
     } finally {
+      // Remove temporary styles
+      const styleEl = document.getElementById('pdf-color-override');
+      if (styleEl) {
+        styleEl.remove();
+      }
       setIsExporting(false);
     }
   };
