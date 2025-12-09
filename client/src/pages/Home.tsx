@@ -393,11 +393,23 @@ export default function Home() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
             {journeySteps.map((step) => {
               const Icon = step.icon;
+              // Map step titles to actual section IDs
+              const sectionIdMap: Record<string, string> = {
+                'Leads': 'leads',
+                'Accounts & Contacts': 'accounts',
+                'Opportunities': 'opportunities',
+                'Properties': 'properties',
+                'Activities': 'activities',
+                'Service Products': 'services',
+                'RFPs': 'rfps'
+              };
+              const sectionId = sectionIdMap[step.title] || step.title.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-');
+              
               return (
                 <Card 
                   key={step.num}
                   className="relative overflow-hidden border-border/50 hover:border-primary/50 transition-all duration-300 hover:shadow-lg hover:shadow-primary/10 group cursor-pointer"
-                  onClick={() => scrollToSection(step.title.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-'))}
+                  onClick={() => scrollToSection(sectionId)}
                 >
                   <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
                     <span className="text-primary font-bold">{step.num}</span>
