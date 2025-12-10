@@ -168,6 +168,15 @@ export default function Home() {
           </div>
           <div className="flex items-center gap-2">
             <Button
+              variant="outline"
+              size="sm"
+              onClick={() => window.location.href = "/encyclopedia"}
+              className="hidden md:flex items-center gap-2"
+            >
+              <BookOpen className="h-4 w-4" />
+              Encyclopedia
+            </Button>
+            <Button
               variant="ghost"
               size="icon"
               className="md:hidden"
@@ -183,6 +192,14 @@ export default function Home() {
       {mobileMenuOpen && (
         <div className="fixed inset-0 top-16 z-30 bg-background/95 backdrop-blur md:hidden overflow-y-auto pb-20">
           <nav className="container py-6 space-y-2">
+            <Button
+              variant="outline"
+              className="w-full justify-start gap-3 mb-4"
+              onClick={() => window.location.href = "/encyclopedia"}
+            >
+              <BookOpen className="h-5 w-5" />
+              CRM Encyclopedia
+            </Button>
             {sections.map((section) => {
               const Icon = section.icon;
               return (
