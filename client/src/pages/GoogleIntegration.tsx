@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import ReactMarkdown from "react-markdown";
+import { QuickAccessBox } from "@/components/QuickAccessBox";
 import { 
   ArrowLeft, 
   BookOpen, 
@@ -92,7 +93,7 @@ export default function GoogleIntegration() {
     h1: ({ children, ...props }: any) => {
       const id = children?.toString().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
       return (
-        <h1 id={id} className="text-4xl font-bold text-slate-900 mb-6 mt-12 scroll-mt-24" {...props}>
+        <h1 id={id} className="text-4xl font-bold text-slate-900 mb-6 mt-8 scroll-mt-24 border-b-2 border-slate-200 pb-4" {...props}>
           {children}
         </h1>
       );
@@ -100,7 +101,7 @@ export default function GoogleIntegration() {
     h2: ({ children, ...props }: any) => {
       const id = children?.toString().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
       return (
-        <h2 id={id} className="text-3xl font-bold text-slate-900 mb-4 mt-10 scroll-mt-24" {...props}>
+        <h2 id={id} className="text-3xl font-bold text-slate-900 mb-4 mt-10 scroll-mt-24 border-b border-slate-200 pb-2" {...props}>
           {children}
         </h2>
       );
@@ -116,22 +117,22 @@ export default function GoogleIntegration() {
       </h4>
     ),
     p: ({ children, ...props }: any) => (
-      <p className="text-slate-700 leading-relaxed mb-4" {...props}>
+      <p className="text-slate-800 leading-relaxed mb-4 text-base" {...props}>
         {children}
       </p>
     ),
     ul: ({ children, ...props }: any) => (
-      <ul className="list-disc list-inside space-y-2 mb-4 text-slate-700" {...props}>
+      <ul className="list-disc list-inside space-y-2 mb-4 text-slate-800" {...props}>
         {children}
       </ul>
     ),
     ol: ({ children, ...props }: any) => (
-      <ol className="list-decimal list-inside space-y-2 mb-4 text-slate-700" {...props}>
+      <ol className="list-decimal list-inside space-y-2 mb-4 text-slate-800" {...props}>
         {children}
       </ol>
     ),
     li: ({ children, ...props }: any) => (
-      <li className="text-slate-700 ml-4" {...props}>
+      <li className="text-slate-800 ml-4" {...props}>
         {children}
       </li>
     ),
@@ -174,7 +175,7 @@ export default function GoogleIntegration() {
       </th>
     ),
     td: ({ children, ...props }: any) => (
-      <td className="px-4 py-3 text-sm text-slate-700" {...props}>
+      <td className="px-4 py-3 text-sm text-slate-800" {...props}>
         {children}
       </td>
     ),
@@ -194,7 +195,7 @@ export default function GoogleIntegration() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-slate-50">
       {/* Header */}
       <header className={`sticky top-0 z-40 w-full border-b border-border/20 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/90 shadow-sm transition-transform duration-300 ${
         headerVisible ? 'translate-y-0' : '-translate-y-full'
@@ -303,7 +304,7 @@ export default function GoogleIntegration() {
       )}
 
       {/* Main Content */}
-      <div className="container py-8">
+      <div className="container py-8 max-w-7xl mx-auto">
         <div className="flex gap-8">
           {/* Sidebar Navigation - Desktop */}
           <aside className="hidden lg:block w-64 shrink-0">
@@ -330,14 +331,102 @@ export default function GoogleIntegration() {
           </aside>
 
           {/* Content */}
-          <main className="flex-1 max-w-4xl">
-            <Card className="border-slate-200 shadow-sm">
-              <CardContent className="p-8">
+          <main className="flex-1 max-w-5xl">
+            <Card className="border-slate-200 shadow-sm bg-white">
+              <CardContent className="p-8 md:p-12">
                 <div className="prose prose-slate max-w-none">
                   {content ? (
-                    <ReactMarkdown components={components}>
-                      {content}
-                    </ReactMarkdown>
+                    <>
+                      <ReactMarkdown components={components}>
+                        {content.split('## Google Contacts Sync')[0]}
+                      </ReactMarkdown>
+                      
+                      <h2 id="google-contacts-sync" className="text-3xl font-bold text-slate-900 mb-4 mt-10 scroll-mt-24 border-b border-slate-200 pb-2">
+                        Google Contacts Sync
+                      </h2>
+                      
+                      <QuickAccessBox
+                        title="Quick Access Link"
+                        links={[
+                          {
+                            text: "📖 View Official Zoho Help Documentation for Google Contacts Sync",
+                            url: "https://help.zoho.com/portal/en/kb/crm/integrations/google/google-account/articles/google-contacts-crm-integration"
+                          }
+                        ]}
+                      />
+                      
+                      <p className="text-slate-800 leading-relaxed mb-4 text-base">
+                        The Google Contacts synchronization feature allows you to keep contact information consistent between Zoho CRM and Google Contacts. You can configure automatic daily syncs with flexible options for one-way or two-way synchronization.
+                      </p>
+                      
+                      <img src="/google_integration_screenshots/contacts_sync.webp" alt="Google Contacts Sync Interface" className="w-full rounded-lg border border-slate-200 shadow-sm my-6" />
+                      
+                      <ReactMarkdown components={components}>
+                        {content.split('## Google Contacts Sync')[1]?.split('## Google Calendar Sync')[0] || ''}
+                      </ReactMarkdown>
+                      
+                      <img src="/google_integration_screenshots/contacts_help.webp" alt="Zoho CRM Contacts Help Page" className="w-full rounded-lg border border-slate-200 shadow-sm my-6" />
+                      
+                      <h2 id="google-calendar-sync" className="text-3xl font-bold text-slate-900 mb-4 mt-10 scroll-mt-24 border-b border-slate-200 pb-2">
+                        Google Calendar Sync
+                      </h2>
+                      
+                      <QuickAccessBox
+                        title="Quick Access Link"
+                        links={[
+                          {
+                            text: "📖 View Official Zoho Help Documentation for Google Calendar Sync",
+                            url: "https://help.zoho.com/portal/en/kb/crm/integrations/google/google-account/articles/google-calendar-crm-integration"
+                          }
+                        ]}
+                      />
+                      
+                      <p className="text-slate-800 leading-relaxed mb-4 text-base">
+                        Google Calendar synchronization keeps your CRM meetings and events in sync with your Google Calendar. You can view and manage all your appointments from either platform, and changes are automatically reflected in both locations.
+                      </p>
+                      
+                      <img src="/google_integration_screenshots/calendar_sync.webp" alt="Google Calendar Sync Interface" className="w-full rounded-lg border border-slate-200 shadow-sm my-6" />
+                      
+                      <ReactMarkdown components={components}>
+                        {content.split('## Google Calendar Sync')[1]?.split('## Gmail Chrome Extension')[0] || ''}
+                      </ReactMarkdown>
+                      
+                      <img src="/google_integration_screenshots/calendar_help.webp" alt="Zoho CRM Calendar Help Page" className="w-full rounded-lg border border-slate-200 shadow-sm my-6" />
+                      
+                      <h2 id="gmail-chrome-extension" className="text-3xl font-bold text-slate-900 mb-4 mt-10 scroll-mt-24 border-b border-slate-200 pb-2">
+                        Gmail Chrome Extension
+                      </h2>
+                      
+                      <QuickAccessBox
+                        title="Quick Access Links"
+                        links={[
+                          {
+                            text: "🔌 Install Zoho CRM for Gmail Chrome Extension",
+                            url: "https://chromewebstore.google.com/detail/zoho-crm-for-gmail/ojhlgnehlajjgpneocngnphjellkjgch?hl=en"
+                          },
+                          {
+                            text: "📖 View Official Zoho Help Documentation for Gmail Add-on",
+                            url: "https://help.zoho.com/portal/en/kb/crm/integrations/google/google-workspace/articles/configure-zoho-crm-for-gmail-add-on"
+                          }
+                        ]}
+                      />
+                      
+                      <p className="text-slate-800 leading-relaxed mb-4 text-base">
+                        The Zoho CRM for Gmail Chrome Extension brings CRM functionality directly into your Gmail inbox. You can add leads and contacts, view CRM records, log activities, and associate emails with CRM records—all without leaving Gmail.
+                      </p>
+                      
+                      <img src="/google_integration_screenshots/chrome_extension.webp" alt="Chrome Extension Store Page" className="w-full rounded-lg border border-slate-200 shadow-sm my-6" />
+                      
+                      <ReactMarkdown components={components}>
+                        {content.split('## Gmail Chrome Extension')[1]?.split('## Troubleshooting')[0] || ''}
+                      </ReactMarkdown>
+                      
+                      <img src="/google_integration_screenshots/gmail_addon_help.webp" alt="Gmail Add-on Configuration Help" className="w-full rounded-lg border border-slate-200 shadow-sm my-6" />
+                      
+                      <ReactMarkdown components={components}>
+                        {content.split('## Gmail Chrome Extension')[1]?.split('## Troubleshooting')[1] ? '## Troubleshooting' + content.split('## Troubleshooting')[1] : ''}
+                      </ReactMarkdown>
+                    </>
                   ) : (
                     <div className="text-center py-12">
                       <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto"></div>

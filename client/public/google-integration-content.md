@@ -22,7 +22,18 @@ This guide walks you through setting up three essential Google integrations for 
 
 ## Google Contacts Sync
 
+<div style="background: #f0f9ff; border-left: 4px solid #0ea5e9; padding: 16px; margin: 24px 0; border-radius: 4px;">
+  <p style="margin: 0; font-weight: 600; color: #0c4a6e; margin-bottom: 8px;">🔗 Quick Access Link</p>
+  <p style="margin: 0; color: #0c4a6e;">
+    <a href="https://help.zoho.com/portal/en/kb/crm/integrations/google/google-account/articles/google-contacts-crm-integration" target="_blank" rel="noopener noreferrer" style="color: #0ea5e9; text-decoration: underline;">
+      📖 View Official Zoho Help Documentation for Google Contacts Sync
+    </a>
+  </p>
+</div>
+
 The Google Contacts synchronization feature allows you to keep contact information consistent between Zoho CRM and Google Contacts. You can configure automatic daily syncs with flexible options for one-way or two-way synchronization.
+
+![Google Contacts Sync Interface](/google_integration_screenshots/contacts_sync.webp)
 
 ### Getting Started
 
@@ -42,6 +53,8 @@ Before setting up contact sync, you should understand the three synchronization 
 2. Click the **Setup** icon (gear icon) in the top-right corner
 3. In the left sidebar, go to **Marketplace** > **Google** > **Contacts**
 4. You'll see the Contacts Synchronization page
+
+![Zoho CRM Contacts Help Page](/google_integration_screenshots/contacts_help.webp)
 
 **Step 2: Authenticate Your Google Account**
 
@@ -153,7 +166,18 @@ If you need to disconnect your Google account entirely, visit [https://accounts.
 
 ## Google Calendar Sync
 
+<div style="background: #f0f9ff; border-left: 4px solid #0ea5e9; padding: 16px; margin: 24px 0; border-radius: 4px;">
+  <p style="margin: 0; font-weight: 600; color: #0c4a6e; margin-bottom: 8px;">🔗 Quick Access Link</p>
+  <p style="margin: 0; color: #0c4a6e;">
+    <a href="https://help.zoho.com/portal/en/kb/crm/integrations/google/google-account/articles/google-calendar-crm-integration" target="_blank" rel="noopener noreferrer" style="color: #0ea5e9; text-decoration: underline;">
+      📖 View Official Zoho Help Documentation for Google Calendar Sync
+    </a>
+  </p>
+</div>
+
 Google Calendar synchronization keeps your CRM meetings and events in sync with your Google Calendar. You can view and manage all your appointments from either platform, and changes are automatically reflected in both locations.
+
+![Google Calendar Sync Interface](/google_integration_screenshots/calendar_sync.webp)
 
 ### Understanding Calendar Sync Options
 
@@ -173,6 +197,8 @@ Google Calendar synchronization keeps your CRM meetings and events in sync with 
 2. Click the **Setup** icon (gear icon) in the top-right corner
 3. Navigate to **Marketplace** > **Google**
 4. Click on the **Calendar** tab
+
+![Zoho CRM Calendar Help Page](/google_integration_screenshots/calendar_help.webp)
 
 **Step 2: Authenticate Google Calendar**
 
@@ -300,7 +326,23 @@ If you delete the sync configuration and later re-enable it, duplicate events wi
 
 ## Gmail Chrome Extension
 
+<div style="background: #f0f9ff; border-left: 4px solid #0ea5e9; padding: 16px; margin: 24px 0; border-radius: 4px;">
+  <p style="margin: 0; font-weight: 600; color: #0c4a6e; margin-bottom: 8px;">🔗 Quick Access Links</p>
+  <p style="margin: 0; color: #0c4a6e; margin-bottom: 8px;">
+    <a href="https://chromewebstore.google.com/detail/zoho-crm-for-gmail/ojhlgnehlajjgpneocngnphjellkjgch?hl=en" target="_blank" rel="noopener noreferrer" style="color: #0ea5e9; text-decoration: underline;">
+      🔌 Install Zoho CRM for Gmail Chrome Extension
+    </a>
+  </p>
+  <p style="margin: 0; color: #0c4a6e;">
+    <a href="https://help.zoho.com/portal/en/kb/crm/integrations/google/google-workspace/articles/configure-zoho-crm-for-gmail-add-on" target="_blank" rel="noopener noreferrer" style="color: #0ea5e9; text-decoration: underline;">
+      📖 View Official Zoho Help Documentation for Gmail Add-on
+    </a>
+  </p>
+</div>
+
 The Zoho CRM for Gmail Chrome Extension brings CRM functionality directly into your Gmail inbox. You can add leads and contacts, view CRM records, log activities, and associate emails with CRM records—all without leaving Gmail.
+
+![Chrome Extension Store Page](/google_integration_screenshots/chrome_extension.webp)
 
 ### Extension Features
 
@@ -332,6 +374,8 @@ The Zoho CRM for Gmail Chrome Extension brings CRM functionality directly into y
 ### Installation Instructions
 
 The extension can be installed individually by any user, or domain-wide by a Google Workspace administrator.
+
+![Gmail Add-on Configuration Help](/google_integration_screenshots/gmail_addon_help.webp)
 
 **Individual Installation (Recommended for Most Users):**
 
@@ -632,6 +676,7 @@ If you encounter issues that you can't resolve:
 
 ### Google Contacts Sync
 - **Setup Path:** Setup > Marketplace > Google > Contacts
+- **Direct Link:** [https://help.zoho.com/portal/en/kb/crm/integrations/google/google-account/articles/google-contacts-crm-integration](https://help.zoho.com/portal/en/kb/crm/integrations/google/google-account/articles/google-contacts-crm-integration)
 - **Sync Frequency:** Daily, Weekly, or Manual
 - **First Sync Limit:** 25,000 contacts
 - **Ongoing Sync Limit:** 5,000 (Google to CRM) or 1,000 (CRM to Google)
@@ -640,6 +685,7 @@ If you encounter issues that you can't resolve:
 
 ### Google Calendar Sync
 - **Setup Path:** Setup > Marketplace > Google > Calendar
+- **Direct Link:** [https://help.zoho.com/portal/en/kb/crm/integrations/google/google-account/articles/google-calendar-crm-integration](https://help.zoho.com/portal/en/kb/crm/integrations/google/google-account/articles/google-calendar-crm-integration)
 - **Sync Frequency:** Automatic (every few minutes from Google, instant from CRM)
 - **First Sync Limit:** 5,000 events (past 3 months)
 - **Ongoing Sync Limit:** 500 events
@@ -648,6 +694,7 @@ If you encounter issues that you can't resolve:
 
 ### Gmail Chrome Extension
 - **Installation:** Gmail > Get Add-ons > Search "Zoho CRM for Gmail"
+- **Direct Link:** [https://chromewebstore.google.com/detail/zoho-crm-for-gmail/ojhlgnehlajjgpneocngnphjellkjgch?hl=en](https://chromewebstore.google.com/detail/zoho-crm-for-gmail/ojhlgnehlajjgpneocngnphjellkjgch?hl=en)
 - **Compatibility:** Chrome, Firefox, Safari, Edge, Gmail mobile app
 - **Key Features:** Add leads/contacts, view records, associate emails, update info
 - **Uninstall:** Click extension icon > More > Manage add-on > Uninstall
