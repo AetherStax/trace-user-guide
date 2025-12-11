@@ -39,7 +39,7 @@ export default function GoogleIntegration() {
     { id: "google-contacts-sync", title: "Contacts Sync", icon: Users },
     { id: "google-calendar-sync", title: "Calendar Sync", icon: Calendar },
     { id: "gmail-chrome-extension", title: "Gmail Extension", icon: Chrome },
-    { id: "troubleshooting--best-practices", title: "Troubleshooting", icon: HelpCircle },
+    { id: "troubleshooting", title: "Troubleshooting", icon: HelpCircle },
     { id: "quick-reference", title: "Quick Reference", icon: BookOpen },
   ];
 
