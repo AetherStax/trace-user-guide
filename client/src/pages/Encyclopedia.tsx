@@ -76,23 +76,23 @@ export default function Encyclopedia() {
   };
 
   const sections = [
-    { id: "introduction--crm-fundamentals", title: "Introduction & Fundamentals", icon: BookOpen },
-    { id: "home-dashboard", title: "Home Dashboard", icon: HomeIcon },
-    { id: "leads", title: "Leads", icon: Users },
-    { id: "rfps", title: "RFPs", icon: FileText },
-    { id: "accounts", title: "Accounts", icon: Building2 },
-    { id: "account-contacts", title: "Account Contacts", icon: UserCheck },
-    { id: "opportunities", title: "Opportunities", icon: Target },
-    { id: "properties", title: "Properties", icon: Building2 },
-    { id: "forecasts", title: "Forecasts", icon: TrendingUp },
-    { id: "campaigns", title: "Campaigns", icon: Megaphone },
-    { id: "tasks", title: "Tasks", icon: CheckSquare },
-    { id: "meetings", title: "Meetings", icon: Video },
-    { id: "calls", title: "Calls", icon: PhoneCall },
-    { id: "service-products", title: "Service Products", icon: Package },
-    { id: "vendors-subs", title: "Vendors/Subs", icon: Boxes },
-    { id: "common-tasks--workflows", title: "Common Workflows", icon: ChevronRight },
-    { id: "tips--best-practices", title: "Tips & Best Practices", icon: BookOpen },
+    { id: "-introduction-crm-fundamentals", title: "Introduction & Fundamentals", icon: BookOpen },
+    { id: "-home-dashboard", title: "Home Dashboard", icon: HomeIcon },
+    { id: "-leads", title: "Leads", icon: Users },
+    { id: "-rfps", title: "RFPs", icon: FileText },
+    { id: "-accounts", title: "Accounts", icon: Building2 },
+    { id: "-account-contacts", title: "Account Contacts", icon: UserCheck },
+    { id: "-opportunities", title: "Opportunities", icon: Target },
+    { id: "-properties", title: "Properties", icon: Building2 },
+    { id: "-forecasts", title: "Forecasts", icon: TrendingUp },
+    { id: "-campaigns", title: "Campaigns", icon: Megaphone },
+    { id: "-tasks", title: "Tasks", icon: CheckSquare },
+    { id: "-meetings", title: "Meetings", icon: Video },
+    { id: "-calls", title: "Calls", icon: PhoneCall },
+    { id: "-service-products", title: "Service Products", icon: Package },
+    { id: "-vendorssubs", title: "Vendors/Subs", icon: Boxes },
+    { id: "-common-tasks-workflows", title: "Common Workflows", icon: ChevronRight },
+    { id: "-tips-best-practices", title: "Tips & Best Practices", icon: BookOpen },
   ];
 
   const filteredSections = sections.filter((section) =>
@@ -219,8 +219,8 @@ export default function Encyclopedia() {
                         },
                         h2: ({ node, ...props }) => {
                           const text = props.children?.toString() || "";
-                          const parentId = activeSection;
-                          const id = `${parentId}-${text
+                          // Generate simple ID matching the TOC link format
+                          const id = `-${text
                             .toLowerCase()
                             .replace(/[^a-z0-9]+/g, "-")
                             .replace(/(^-|-$)/g, "")}`;
