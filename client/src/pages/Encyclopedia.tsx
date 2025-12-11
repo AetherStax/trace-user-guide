@@ -76,12 +76,12 @@ export default function Encyclopedia() {
   };
 
   const sections = [
-    { id: "introduction", title: "Introduction & Fundamentals", icon: BookOpen },
-    { id: "home", title: "Home Dashboard", icon: HomeIcon },
+    { id: "introduction--crm-fundamentals", title: "Introduction & Fundamentals", icon: BookOpen },
+    { id: "home-dashboard", title: "Home Dashboard", icon: HomeIcon },
     { id: "leads", title: "Leads", icon: Users },
     { id: "rfps", title: "RFPs", icon: FileText },
     { id: "accounts", title: "Accounts", icon: Building2 },
-    { id: "contacts", title: "Account Contacts", icon: UserCheck },
+    { id: "account-contacts", title: "Account Contacts", icon: UserCheck },
     { id: "opportunities", title: "Opportunities", icon: Target },
     { id: "properties", title: "Properties", icon: Building2 },
     { id: "forecasts", title: "Forecasts", icon: TrendingUp },
@@ -90,9 +90,9 @@ export default function Encyclopedia() {
     { id: "meetings", title: "Meetings", icon: Video },
     { id: "calls", title: "Calls", icon: PhoneCall },
     { id: "service-products", title: "Service Products", icon: Package },
-    { id: "vendors", title: "Vendors/Subs", icon: Boxes },
-    { id: "workflows", title: "Common Workflows", icon: ChevronRight },
-    { id: "tips", title: "Tips & Best Practices", icon: BookOpen },
+    { id: "vendors-subs", title: "Vendors/Subs", icon: Boxes },
+    { id: "common-tasks--workflows", title: "Common Workflows", icon: ChevronRight },
+    { id: "tips--best-practices", title: "Tips & Best Practices", icon: BookOpen },
   ];
 
   const filteredSections = sections.filter((section) =>
@@ -232,7 +232,28 @@ export default function Encyclopedia() {
                         ul: ({ node, ...props }) => <ul style={{ color: '#475569', marginTop: '1rem', marginBottom: '1rem', paddingLeft: '1.5rem', listStyleType: 'disc' }} {...props} />,
                         ol: ({ node, ...props }) => <ol style={{ color: '#475569', marginTop: '1rem', marginBottom: '1rem', paddingLeft: '1.5rem', listStyleType: 'decimal' }} {...props} />,
                         li: ({ node, ...props }) => <li style={{ color: '#475569', marginTop: '0.5rem', marginBottom: '0.5rem' }} {...props} />,
-                        a: ({ node, ...props }) => <a style={{ color: '#3b82f6', textDecoration: 'none' }} {...props} />,
+                        a: ({ node, ...props }) => {
+                          const href = props.href || '';
+                          if (href.startsWith('#')) {
+                            return (
+                              <a
+                                {...props}
+                                style={{ color: '#3b82f6', textDecoration: 'none', cursor: 'pointer' }}
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  const targetId = href.substring(1);
+                                  const element = document.getElementById(targetId);
+                                  if (element) {
+                                    const yOffset = -100;
+                                    const y = element.getBoundingClientRect().top + window.scrollY + yOffset;
+                                    window.scrollTo({ top: y, behavior: 'smooth' });
+                                  }
+                                }}
+                              />
+                            );
+                          }
+                          return <a style={{ color: '#3b82f6', textDecoration: 'none' }} {...props} />;
+                        },
                         code: ({ node, ...props }) => <code style={{ color: '#3b82f6', backgroundColor: '#f1f5f9', padding: '0.125rem 0.25rem', borderRadius: '0.25rem', fontSize: '0.875em' }} {...props} />,
                         blockquote: ({ node, ...props }) => <blockquote style={{ borderLeft: '4px solid #3b82f6', paddingLeft: '1rem', fontStyle: 'italic', color: '#64748b', marginTop: '1rem', marginBottom: '1rem' }} {...props} />,
                       }}
