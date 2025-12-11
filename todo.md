@@ -1,35 +1,18 @@
-# Google Integration Page - Screenshot Improvements
+# Encyclopedia Update - Google Integration
 
-## Issues to Fix
+## Tasks
+- [ ] Review current Encyclopedia structure and navigation
+- [ ] Add Google Integration section to Encyclopedia
+- [ ] Copy all content from Google Integration page
+- [ ] Integrate screenshots and Quick Access Links
+- [ ] Test Encyclopedia page rendering
+- [ ] Verify all navigation links work
+- [ ] Save checkpoint
 
-- [ ] Remove duplicate Calendar Sync screenshot (appears twice)
-- [ ] Download ALL walkthrough screenshots from Zoho help pages
-- [ ] Place screenshots strategically throughout each section
-
-## Screenshots to Download
-
-### From Contacts Sync Help Page
-https://help.zoho.com/portal/en/kb/crm/integrations/google/google-account/articles/google-contacts-crm-integration
-
-- [ ] Sync Contact options interface (Two-Way, One-Way)
-- [ ] Conflict resolution settings
-- [ ] Field mapping interface
-- [ ] Any other relevant setup screenshots
-
-### From Calendar Sync Help Page
-https://help.zoho.com/portal/en/kb/crm/integrations/google/google-account/articles/google-calendar-crm-integration
-
-- [ ] Authenticate Google Calendar button
-- [ ] Calendar sync configuration dropdown
-- [ ] Sync options (Two-Way, One-Way)
-- [ ] Unavailability blocking feature
-- [ ] CRM calendar view with synced events
-- [ ] Any other relevant setup screenshots
-
-## Integration Plan
-
-- [ ] Remove duplicate calendar_sync.webp from React component
-- [ ] Download all images from help pages
-- [ ] Rename screenshots with descriptive names
-- [ ] Place screenshots inline with corresponding setup steps
-- [ ] Test all screenshots display correctly
+## Content to Add
+1. Google Contacts Sync (complete setup guide)
+2. Google Calendar Sync (complete setup guide)
+3. Gmail Chrome Extension (complete usage guide)
+4. Troubleshooting & Best Practices
+5. Quick Reference section
+6. All screenshots from google_integration_screenshots folder

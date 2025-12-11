@@ -25,6 +25,7 @@ import {
   ChevronRight,
   ArrowLeft,
   Loader2,
+  Chrome,
 } from "lucide-react";
 
 export default function Encyclopedia() {
@@ -89,6 +90,7 @@ export default function Encyclopedia() {
     { id: "-tasks", title: "Tasks", icon: CheckSquare },
     { id: "-meetings", title: "Meetings", icon: Video },
     { id: "-calls", title: "Calls", icon: PhoneCall },
+    { id: "-google-integration", title: "Google Integration", icon: Chrome },
     { id: "-service-products", title: "Service Products", icon: Package },
     { id: "-vendorssubs", title: "Vendors/Subs", icon: Boxes },
     { id: "-common-tasks-workflows", title: "Common Workflows", icon: ChevronRight },
