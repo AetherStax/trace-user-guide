@@ -1,18 +1,13 @@
-# Encyclopedia Update - Google Integration
+# Current Tasks
 
-## Tasks
-- [ ] Review current Encyclopedia structure and navigation
-- [ ] Add Google Integration section to Encyclopedia
-- [ ] Copy all content from Google Integration page
-- [ ] Integrate screenshots and Quick Access Links
-- [ ] Test Encyclopedia page rendering
-- [ ] Verify all navigation links work
-- [ ] Save checkpoint
+## 1. Update Master Documentation (Trace_Restoration_BDM_CRM_Master_Documentation.md)
+- [ ] Insert Google Integration section before "Common Workflows" (line 770)
+- [ ] Add Google Contacts Sync complete setup guide
+- [ ] Add Google Calendar Sync complete setup guide  
+- [ ] Add Gmail Chrome Extension complete usage guide
+- [ ] Include troubleshooting and best practices
+- [ ] Include direct links to Zoho help documentation
 
-## Content to Add
-1. Google Contacts Sync (complete setup guide)
-2. Google Calendar Sync (complete setup guide)
-3. Gmail Chrome Extension (complete usage guide)
-4. Troubleshooting & Best Practices
-5. Quick Reference section
-6. All screenshots from google_integration_screenshots folder
+## 2. Fix Back to Guide Button
+- [ ] Change "Back to Guide" button font color from light grey to dark grey
+- [ ] Make it stand out better in the Encyclopedia header
