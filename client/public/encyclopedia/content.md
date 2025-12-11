@@ -28,7 +28,7 @@
 
 ---
 
-## Introduction & CRM Fundamentals {#introduction}
+## Introduction & CRM Fundamentals
 
 ### What is Zoho CRM?
 
@@ -67,7 +67,7 @@ The CRM interface consists of several key areas:
 
 ---
 
-## Home Dashboard {#home}
+## Home Dashboard
 
 ### Overview
 
@@ -100,11 +100,11 @@ The Home dashboard is your command center when you log into Zoho CRM. It provide
 
 ---
 
-## Sales Modules {#sales}
+## Sales Modules
 
 ---
 
-## Leads {#leads}
+## Leads
 
 ### What is a Lead?
 
@@ -225,7 +225,7 @@ When a lead is qualified and ready to become a customer:
 
 ---
 
-## RFPs {#rfps}
+## RFPs
 
 ### What is an RFP?
 
@@ -305,7 +305,7 @@ RFP (Request for Proposal) is a custom module in Trace Restoration's CRM for tra
 
 ---
 
-## Accounts {#accounts}
+## Accounts
 
 ### What is an Account?
 
@@ -417,7 +417,7 @@ Use the "Log Activity" button to record:
 
 ---
 
-## Account Contacts {#contacts}
+## Account Contacts
 
 ### What is a Contact?
 
@@ -516,7 +516,7 @@ Use the "Log Activity" button to record:
 
 ---
 
-## Opportunities {#opportunities}
+## Opportunities
 
 ### What is an Opportunity?
 
@@ -659,7 +659,7 @@ Log all activities related to the opportunity:
 
 ---
 
-## Properties {#properties}
+## Properties
 
 ### What is a Property?
 
@@ -755,7 +755,7 @@ For accounts with many properties:
 
 ---
 
-## Forecasts {#forecasts}
+## Forecasts
 
 ### What are Forecasts?
 
@@ -820,7 +820,7 @@ Run reports to analyze:
 
 ---
 
-## Campaigns {#campaigns}
+## Campaigns
 
 ### What is a Campaign?
 
@@ -900,13 +900,13 @@ Run reports to analyze:
 
 ---
 
-## Activities {#activities}
+## Activities
 
 Activities are actions you take to move deals forward and maintain relationships. The three main activity types are Tasks, Meetings, and Calls.
 
 ---
 
-## Tasks {#tasks}
+## Tasks
 
 ### What is a Task?
 
@@ -996,7 +996,7 @@ A Task is a to-do item or action that needs to be completed. Tasks help you stay
 
 ---
 
-## Meetings {#meetings}
+## Meetings
 
 ### What is a Meeting?
 
@@ -1082,7 +1082,7 @@ A Meeting is a scheduled appointment with one or more people. Meetings can be in
 
 ---
 
-## Calls {#calls}
+## Calls
 
 ### What is a Call?
 
@@ -1182,11 +1182,11 @@ A Call is a logged phone conversation with a contact. Calls can be logged after 
 
 ---
 
-## Inventory {#inventory}
+## Inventory
 
 ---
 
-## Service Products {#service-products}
+## Service Products
 
 ### What are Service Products?
 
@@ -1258,7 +1258,7 @@ The Service Products module contains Trace Restoration's complete service catalo
 
 ---
 
-## Vendors/Subs {#vendors}
+## Vendors/Subs
 
 ### What are Vendors/Subs?
 
@@ -1314,7 +1314,7 @@ Vendors/Subs (Vendors and Subcontractors) represents companies that Trace Restor
 
 ---
 
-## Common Tasks & Workflows {#workflows}
+## Common Tasks & Workflows
 
 ### Complete Sales Cycle Workflow
 
@@ -1409,7 +1409,7 @@ Vendors/Subs (Vendors and Subcontractors) represents companies that Trace Restor
 
 ---
 
-## Tips & Best Practices {#tips}
+## Tips & Best Practices
 
 ### Data Entry Best Practices
 

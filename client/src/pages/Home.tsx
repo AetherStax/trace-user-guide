@@ -171,7 +171,7 @@ export default function Home() {
               variant="outline"
               size="sm"
               onClick={() => window.location.href = "/encyclopedia"}
-              className="hidden md:flex items-center gap-2"
+              className="hidden md:flex items-center gap-2 text-slate-700 hover:text-slate-900 border-slate-300"
             >
               <BookOpen className="h-4 w-4" />
               Encyclopedia
