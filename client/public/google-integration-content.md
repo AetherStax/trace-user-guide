@@ -409,42 +409,79 @@ If you're a Google Workspace administrator and want to install the extension for
 **Adding a Lead or Contact from an Email:**
 
 1. Open an email in Gmail
-2. Click the Zoho CRM icon in the right sidebar
-3. The extension will display information about the email sender
-4. Choose whether to add as a **Lead** or **Contact**:
+2. Click the **Comments** icon at the top right corner of the email thread
+3. Select the **Extensions** tab
+4. Select the **Zoho CRM** app from the eWidgets list
+5. Select the email address you want to add from the dropdown
+6. Choose whether to add as a **Lead** or **Contact**:
    - **Lead** - For new prospects who haven't been qualified yet
    - **Contact** - For established customers or qualified contacts
 
-5. The extension will auto-populate fields from the email:
+7. The extension will auto-populate fields from the email:
    - Name (from email sender)
    - Email address
    - Company (if available in email signature)
 
-6. Fill in additional required fields as needed
-7. Click **Add** to create the record in CRM
-8. You'll see a confirmation message
+8. Fill in the basic details and any additional required fields
+9. Click **Save** to create the record in CRM
+10. This email address will now be added as a lead or contact in Zoho CRM
+
+![Add Contact or Lead from Email](/google_integration_screenshots/chrome_ext_add_contact.jpg)
+
+**Adding an Activity for a Contact or Lead:**
+
+You can add tasks, or schedule meetings and calls from the Activities section.
+
+1. Click the **Comments** icon at the top right corner of the email thread
+2. Select the **Extensions** tab
+3. Select the **Zoho CRM** app from the eWidgets list
+4. Select the email address you want to add the activity for from the dropdown
+5. Click on the **Activities** tab
+6. Choose if you want to create a task or schedule a meeting or call
+7. Fill in the details (title, description, due date, priority, etc.)
+8. Click **Save**
+9. Activity will now be added for this contact or lead in Zoho CRM
+
+![Add Activity for Contact or Lead](/google_integration_screenshots/chrome_ext_add_activity.jpg)
 
 **Viewing Existing CRM Records:**
 
 1. Open an email from someone already in your CRM
-2. Click the Zoho CRM icon
-3. The extension will automatically detect if the sender exists in CRM
-4. You'll see their CRM record information displayed:
+2. Click the **Comments** icon and select the **Extensions** tab
+3. Select the **Zoho CRM** app
+4. The extension will automatically detect if the sender exists in CRM
+5. You'll see their CRM record information displayed:
    - Contact/Lead details
    - Account information
    - Recent activities
    - Related opportunities
 
-5. Click **View in CRM** to open the full record in a new tab
+6. Click **View in CRM** to open the full record in a new tab
+
+**Sending Email to a Contact or Lead:**
+
+You can send your email templates saved in Zoho CRM to a contact or lead directly from Gmail.
+
+1. Click the **Comments** icon at the top right corner of the email thread
+2. Select the **Extensions** tab
+3. Select the **Zoho CRM** app from the eWidgets list
+4. Select the email address you want to send email to from the dropdown
+5. Click **Send Email** and click **Select Template**
+6. Choose from the templates listed in your Zoho CRM
+7. Fill in the basic details (subject, additional content, attachments)
+8. Click **Send**
+
+![Send Email to Contact or Lead](/google_integration_screenshots/chrome_ext_send_email.jpg)
 
 **Associating Emails with CRM Records:**
 
 1. Open the email you want to associate
-2. Click the Zoho CRM icon
-3. If the sender is in CRM, their record will be displayed
-4. Click **Associate Email** or similar option
-5. The email is now linked to that CRM record
-6. View associated emails in the CRM record's Related List
+2. Click the **Comments** icon and select the **Extensions** tab
+3. Select the **Zoho CRM** app
+4. If the sender is in CRM, their record will be displayed
+5. Click **Associate Email** or similar option
+6. The email is now linked to that CRM record
+7. View associated emails in the CRM record's Related List
 
 **Important Notes:**
 - An email can be associated with multiple leads or contacts
@@ -454,17 +491,22 @@ If you're a Google Workspace administrator and want to install the extension for
 **Updating Contact Information:**
 
 1. Open an email from a CRM contact
-2. Click the Zoho CRM icon to view their record
-3. Click the **Edit** icon or button
-4. Update any fields that need changes:
+2. Click the **Comments** icon and select the **Extensions** tab
+3. Select the **Zoho CRM** app to view their record
+4. Click the **Edit** icon or button
+5. Update any fields that need changes:
    - Phone numbers
    - Email addresses
    - Job titles
    - Addresses
    - Custom fields
 
-5. Click **Save**
-6. Changes are immediately reflected in CRM
+6. Click **Save**
+7. Changes are immediately reflected in Zoho CRM
+
+**Extension Settings:**
+
+Find the **settings** icon at the top right corner of the Zoho CRM eWidget. Here you can choose the organization for which you want to view Zoho CRM information. This is useful if you have access to multiple Zoho CRM organizations.
 
 ### Extension Compatibility
 

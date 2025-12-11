@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { QuickAccessBox } from "@/components/QuickAccessBox";
 import { 
   ArrowLeft, 
@@ -337,7 +338,7 @@ export default function GoogleIntegration() {
                 <div className="prose prose-slate max-w-none">
                   {content ? (
                     <>
-                      <ReactMarkdown components={components}>
+                      <ReactMarkdown components={components} remarkPlugins={[remarkGfm]}>
                         {content.split('## Google Contacts Sync')[0]}
                       </ReactMarkdown>
                       
@@ -357,7 +358,7 @@ export default function GoogleIntegration() {
                       
                       <img src="/google_integration_screenshots/contacts_sync.webp" alt="Google Contacts Sync Interface" className="w-full rounded-lg border border-slate-200 shadow-sm my-6" />
                       
-                      <ReactMarkdown components={components}>
+                      <ReactMarkdown components={components} remarkPlugins={[remarkGfm]}>
                         {content.split('## Google Contacts Sync')[1]?.split('## Google Calendar Sync')[0] || ''}
                       </ReactMarkdown>
                       
@@ -379,7 +380,7 @@ export default function GoogleIntegration() {
                       
                       <img src="/google_integration_screenshots/calendar_sync.webp" alt="Google Calendar Sync Interface" className="w-full rounded-lg border border-slate-200 shadow-sm my-6" />
                       
-                      <ReactMarkdown components={components}>
+                      <ReactMarkdown components={components} remarkPlugins={[remarkGfm]}>
                         {content.split('## Google Calendar Sync')[1]?.split('## Gmail Chrome Extension')[0] || ''}
                       </ReactMarkdown>
                       
@@ -401,7 +402,7 @@ export default function GoogleIntegration() {
                         ]}
                       />
                       
-                      <ReactMarkdown components={components}>
+                      <ReactMarkdown components={components} remarkPlugins={[remarkGfm]}>
                         {content.split('## Gmail Chrome Extension')[1]?.split('## Troubleshooting')[0] || ''}
                       </ReactMarkdown>
                       
@@ -415,7 +416,7 @@ export default function GoogleIntegration() {
                         Troubleshooting & Best Practices
                       </h2>
                       
-                      <ReactMarkdown components={components}>
+                      <ReactMarkdown components={components} remarkPlugins={[remarkGfm]}>
                         {content.split('## Troubleshooting & Best Practices')[1]?.split('## Quick Reference')[0] || ''}
                       </ReactMarkdown>
                       
@@ -423,7 +424,7 @@ export default function GoogleIntegration() {
                         Quick Reference
                       </h2>
                       
-                      <ReactMarkdown components={components}>
+                      <ReactMarkdown components={components} remarkPlugins={[remarkGfm]}>
                         {content.split('## Quick Reference')[1] || ''}
                       </ReactMarkdown>
                     </>
