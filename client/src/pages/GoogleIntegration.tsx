@@ -127,12 +127,12 @@ export default function GoogleIntegration() {
       </ul>
     ),
     ol: ({ children, ...props }: any) => (
-      <ol className="list-decimal list-inside space-y-2 mb-4 text-slate-800" {...props}>
+      <ol className="list-decimal list-outside space-y-2 mb-4 ml-6 text-slate-800" {...props}>
         {children}
       </ol>
     ),
     li: ({ children, ...props }: any) => (
-      <li className="text-slate-800 ml-4" {...props}>
+      <li className="text-slate-800 leading-relaxed" {...props}>
         {children}
       </li>
     ),
@@ -355,10 +355,6 @@ export default function GoogleIntegration() {
                         ]}
                       />
                       
-                      <p className="text-slate-800 leading-relaxed mb-4 text-base">
-                        The Google Contacts synchronization feature allows you to keep contact information consistent between Zoho CRM and Google Contacts. You can configure automatic daily syncs with flexible options for one-way or two-way synchronization.
-                      </p>
-                      
                       <img src="/google_integration_screenshots/contacts_sync.webp" alt="Google Contacts Sync Interface" className="w-full rounded-lg border border-slate-200 shadow-sm my-6" />
                       
                       <ReactMarkdown components={components}>
@@ -380,10 +376,6 @@ export default function GoogleIntegration() {
                           }
                         ]}
                       />
-                      
-                      <p className="text-slate-800 leading-relaxed mb-4 text-base">
-                        Google Calendar synchronization keeps your CRM meetings and events in sync with your Google Calendar. You can view and manage all your appointments from either platform, and changes are automatically reflected in both locations.
-                      </p>
                       
                       <img src="/google_integration_screenshots/calendar_sync.webp" alt="Google Calendar Sync Interface" className="w-full rounded-lg border border-slate-200 shadow-sm my-6" />
                       
@@ -410,12 +402,6 @@ export default function GoogleIntegration() {
                           }
                         ]}
                       />
-                      
-                      <p className="text-slate-800 leading-relaxed mb-4 text-base">
-                        The Zoho CRM for Gmail Chrome Extension brings CRM functionality directly into your Gmail inbox. You can add leads and contacts, view CRM records, log activities, and associate emails with CRM records—all without leaving Gmail.
-                      </p>
-                      
-                      <img src="/google_integration_screenshots/chrome_extension.webp" alt="Chrome Extension Store Page" className="w-full rounded-lg border border-slate-200 shadow-sm my-6" />
                       
                       <ReactMarkdown components={components}>
                         {content.split('## Gmail Chrome Extension')[1]?.split('## Troubleshooting')[0] || ''}
