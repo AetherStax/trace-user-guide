@@ -410,7 +410,23 @@ export default function GoogleIntegration() {
                       <img src="/google_integration_screenshots/gmail_addon_help.webp" alt="Gmail Add-on Configuration Help" className="w-full rounded-lg border border-slate-200 shadow-sm my-6" />
                       
                       <ReactMarkdown components={components}>
-                        {content.split('## Gmail Chrome Extension')[1]?.split('## Troubleshooting')[1] ? '## Troubleshooting' + content.split('## Troubleshooting')[1] : ''}
+                        {content.split('## Troubleshooting & Best Practices')[0] ? '' : ''}
+                      </ReactMarkdown>
+                      
+                      <h2 id="troubleshooting" className="text-3xl font-bold text-slate-900 mb-4 mt-10 scroll-mt-24 border-b border-slate-200 pb-2">
+                        Troubleshooting & Best Practices
+                      </h2>
+                      
+                      <ReactMarkdown components={components}>
+                        {content.split('## Troubleshooting & Best Practices')[1]?.split('## Quick Reference')[0] || ''}
+                      </ReactMarkdown>
+                      
+                      <h2 id="quick-reference" className="text-3xl font-bold text-slate-900 mb-4 mt-10 scroll-mt-24 border-b border-slate-200 pb-2">
+                        Quick Reference
+                      </h2>
+                      
+                      <ReactMarkdown components={components}>
+                        {content.split('## Quick Reference')[1] || ''}
                       </ReactMarkdown>
                     </>
                   ) : (

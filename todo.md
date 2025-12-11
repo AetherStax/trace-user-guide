@@ -1,16 +1,20 @@
-# Google Integration Page Improvements
+# Google Integration Page - Fix Troubleshooting & Quick Reference
 
-## Issues to Fix
-- [ ] Change background from dark to white/light to match main CRM guide
-- [ ] Fix text contrast - use dark text on light background (currently unreadable)
-- [ ] Add screenshots from Zoho CRM pages throughout the content
-- [ ] Add direct clickable buttons/links to:
-  - [ ] Zoho CRM Contacts sync setup page
-  - [ ] Zoho CRM Calendar sync setup page
-  - [ ] Chrome Web Store extension page
-  - [ ] Zoho help documentation pages
-- [ ] Place screenshots strategically in each section
-- [ ] Ensure all external links open in new tabs
-- [ ] Match the visual style of the main Home page (white card, good contrast)
-- [ ] Test all links and verify they work
-- [ ] Verify screenshots display correctly
+## NEW Issues to Fix (Dec 11, 2025 - 1:17 PM)
+
+- [ ] Troubleshooting navigation link does not work
+- [ ] Quick Reference section is missing from the page
+
+## Investigation Steps
+
+- [ ] Check if Troubleshooting content exists in markdown file
+- [ ] Check if Quick Reference content exists in markdown file
+- [ ] Check GoogleIntegration.tsx component to see how sections are being split and rendered
+- [ ] Verify section IDs match navigation links
+
+## Fix Steps
+
+- [ ] Fix Troubleshooting section rendering in React component
+- [ ] Add Quick Reference section back to the page
+- [ ] Ensure both sections have proper IDs for navigation
+- [ ] Test navigation links work correctly
