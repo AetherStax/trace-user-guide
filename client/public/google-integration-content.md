@@ -67,9 +67,13 @@ Before setting up contact sync, you should understand the three synchronization 
    - One-Way: Zoho CRM Contacts to Google Contacts
    - One-Way: Google Contacts to Zoho CRM Contacts
 
+![Contacts Sync Options](/google_integration_screenshots/contacts_sync_options.png)
+
 4. **Set Conflict Resolution** (for Two-Way Sync only) - If the same contact is modified in both systems, choose which one takes priority:
    - Zoho CRM contact will overwrite the Google contact
    - Google contact will overwrite the Zoho CRM contact
+
+![Conflict Resolution Settings](/google_integration_screenshots/contacts_conflict_resolution.png)
 
 5. **Choose Synchronization Frequency** - Select how often the sync should run:
    - Daily (recommended for most users)
@@ -187,6 +191,9 @@ Google Calendar synchronization keeps your CRM meetings and events in sync with 
 **Step 2: Authenticate Google Calendar**
 
 1. Click **Authenticate Google Calendar** button
+
+![Authenticate Google Calendar Button](/google_integration_screenshots/calendar_auth_button.png)
+
 2. A new browser tab will open with Google's sign-in page
 3. Log into the Google account you want to sync
 4. Review the permissions requested by Zoho CRM
@@ -196,6 +203,8 @@ Google Calendar synchronization keeps your CRM meetings and events in sync with 
 **Step 3: Configure Calendar Sync**
 
 A Calendar Sync Configuration popup will appear with the following options:
+
+![Calendar Sync Configuration](/google_integration_screenshots/calendar_sync_config.png)
 
 1. **Select Sync Calendar** - Choose which Google calendar to sync from the dropdown list
    - Only calendars where you have Read and Write permissions will be listed

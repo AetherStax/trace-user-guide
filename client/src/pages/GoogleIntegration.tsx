@@ -383,8 +383,6 @@ export default function GoogleIntegration() {
                         {content.split('## Google Calendar Sync')[1]?.split('## Gmail Chrome Extension')[0] || ''}
                       </ReactMarkdown>
                       
-                      <img src="/google_integration_screenshots/calendar_help.webp" alt="Zoho CRM Calendar Help Page" className="w-full rounded-lg border border-slate-200 shadow-sm my-6" />
-                      
                       <h2 id="gmail-chrome-extension" className="text-3xl font-bold text-slate-900 mb-4 mt-10 scroll-mt-24 border-b border-slate-200 pb-2">
                         Gmail Chrome Extension
                       </h2>

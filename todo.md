@@ -1,20 +1,35 @@
-# Google Integration Page - Fix Troubleshooting & Quick Reference
+# Google Integration Page - Screenshot Improvements
 
-## NEW Issues to Fix (Dec 11, 2025 - 1:17 PM)
+## Issues to Fix
 
-- [ ] Troubleshooting navigation link does not work
-- [ ] Quick Reference section is missing from the page
+- [ ] Remove duplicate Calendar Sync screenshot (appears twice)
+- [ ] Download ALL walkthrough screenshots from Zoho help pages
+- [ ] Place screenshots strategically throughout each section
 
-## Investigation Steps
+## Screenshots to Download
 
-- [ ] Check if Troubleshooting content exists in markdown file
-- [ ] Check if Quick Reference content exists in markdown file
-- [ ] Check GoogleIntegration.tsx component to see how sections are being split and rendered
-- [ ] Verify section IDs match navigation links
+### From Contacts Sync Help Page
+https://help.zoho.com/portal/en/kb/crm/integrations/google/google-account/articles/google-contacts-crm-integration
 
-## Fix Steps
+- [ ] Sync Contact options interface (Two-Way, One-Way)
+- [ ] Conflict resolution settings
+- [ ] Field mapping interface
+- [ ] Any other relevant setup screenshots
 
-- [ ] Fix Troubleshooting section rendering in React component
-- [ ] Add Quick Reference section back to the page
-- [ ] Ensure both sections have proper IDs for navigation
-- [ ] Test navigation links work correctly
+### From Calendar Sync Help Page
+https://help.zoho.com/portal/en/kb/crm/integrations/google/google-account/articles/google-calendar-crm-integration
+
+- [ ] Authenticate Google Calendar button
+- [ ] Calendar sync configuration dropdown
+- [ ] Sync options (Two-Way, One-Way)
+- [ ] Unavailability blocking feature
+- [ ] CRM calendar view with synced events
+- [ ] Any other relevant setup screenshots
+
+## Integration Plan
+
+- [ ] Remove duplicate calendar_sync.webp from React component
+- [ ] Download all images from help pages
+- [ ] Rename screenshots with descriptive names
+- [ ] Place screenshots inline with corresponding setup steps
+- [ ] Test all screenshots display correctly
