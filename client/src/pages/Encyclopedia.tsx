@@ -194,24 +194,10 @@ export default function Encyclopedia() {
                   </div>
                 ) : (
                   <div
-                    className="prose prose-slate max-w-none 
-                    prose-headings:scroll-mt-24
-                    prose-h1:text-3xl prose-h1:font-bold prose-h1:text-slate-900 prose-h1:mb-4 prose-h1:mt-8 prose-h1:pb-3 prose-h1:border-b-2 prose-h1:border-primary
-                    prose-h2:text-2xl prose-h2:font-semibold prose-h2:text-slate-800 prose-h2:mt-8 prose-h2:mb-3
-                    prose-h3:text-xl prose-h3:font-semibold prose-h3:text-slate-700 prose-h3:mt-6 prose-h3:mb-2
-                    prose-p:text-slate-700 prose-p:leading-relaxed prose-p:mb-4
-                    prose-strong:text-slate-900 prose-strong:font-semibold
-                    prose-ul:my-4 prose-ul:list-disc prose-ul:pl-6
-                    prose-ol:my-4 prose-ol:list-decimal prose-ol:pl-6
-                    prose-li:text-slate-700 prose-li:my-2
-                    prose-a:text-primary prose-a:no-underline hover:prose-a:underline
-                    prose-code:text-primary prose-code:bg-slate-100 prose-code:px-1 prose-code:py-0.5 prose-code:rounded
-                    prose-pre:bg-slate-100 prose-pre:border prose-pre:border-slate-200
-                    prose-blockquote:border-l-4 prose-blockquote:border-primary prose-blockquote:pl-4 prose-blockquote:italic prose-blockquote:text-slate-600
-                    prose-table:border-collapse prose-table:w-full
-                    prose-th:bg-slate-100 prose-th:p-3 prose-th:text-left prose-th:font-semibold
-                    prose-td:p-3 prose-td:border-t prose-td:border-slate-200
-                    "
+                    className="prose prose-slate max-w-none"
+                    style={{
+                      color: '#334155',
+                    }}
                   >
                     <ReactMarkdown
                       remarkPlugins={[remarkGfm]}
@@ -226,6 +212,7 @@ export default function Encyclopedia() {
                             <h1
                               id={id}
                               data-section={id}
+                              style={{ color: '#0f172a', fontSize: '2rem', fontWeight: 'bold', marginTop: '2rem', marginBottom: '1rem', paddingBottom: '0.75rem', borderBottom: '2px solid #3b82f6' }}
                               {...props}
                             />
                           );
@@ -237,8 +224,17 @@ export default function Encyclopedia() {
                             .toLowerCase()
                             .replace(/[^a-z0-9]+/g, "-")
                             .replace(/(^-|-$)/g, "")}`;
-                          return <h2 id={id} {...props} />;
+                          return <h2 id={id} style={{ color: '#1e293b', fontSize: '1.5rem', fontWeight: '600', marginTop: '1.5rem', marginBottom: '0.75rem' }} {...props} />;
                         },
+                        h3: ({ node, ...props }) => <h3 style={{ color: '#334155', fontSize: '1.25rem', fontWeight: '600', marginTop: '1.25rem', marginBottom: '0.5rem' }} {...props} />,
+                        p: ({ node, ...props }) => <p style={{ color: '#475569', lineHeight: '1.75', marginBottom: '1rem' }} {...props} />,
+                        strong: ({ node, ...props }) => <strong style={{ color: '#0f172a', fontWeight: '600' }} {...props} />,
+                        ul: ({ node, ...props }) => <ul style={{ color: '#475569', marginTop: '1rem', marginBottom: '1rem', paddingLeft: '1.5rem', listStyleType: 'disc' }} {...props} />,
+                        ol: ({ node, ...props }) => <ol style={{ color: '#475569', marginTop: '1rem', marginBottom: '1rem', paddingLeft: '1.5rem', listStyleType: 'decimal' }} {...props} />,
+                        li: ({ node, ...props }) => <li style={{ color: '#475569', marginTop: '0.5rem', marginBottom: '0.5rem' }} {...props} />,
+                        a: ({ node, ...props }) => <a style={{ color: '#3b82f6', textDecoration: 'none' }} {...props} />,
+                        code: ({ node, ...props }) => <code style={{ color: '#3b82f6', backgroundColor: '#f1f5f9', padding: '0.125rem 0.25rem', borderRadius: '0.25rem', fontSize: '0.875em' }} {...props} />,
+                        blockquote: ({ node, ...props }) => <blockquote style={{ borderLeft: '4px solid #3b82f6', paddingLeft: '1rem', fontStyle: 'italic', color: '#64748b', marginTop: '1rem', marginBottom: '1rem' }} {...props} />,
                       }}
                     >
                       {displayContent}
