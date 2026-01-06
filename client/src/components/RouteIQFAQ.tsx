@@ -33,20 +33,15 @@ const FAQS = [
 export function RouteIQFAQ() {
   return (
     <Card className="w-full border-none shadow-none bg-transparent">
-      <CardHeader className="px-0">
-        <CardTitle className="text-2xl flex items-center gap-2">
-          <HelpCircle className="w-6 h-6 text-primary" />
-          Frequently Asked Questions
-        </CardTitle>
-      </CardHeader>
+      {/* Header removed to avoid duplication with markdown header */}
       <CardContent className="px-0">
         <Accordion type="single" collapsible className="w-full">
           {FAQS.map((faq, index) => (
             <AccordionItem key={index} value={`item-${index}`}>
-              <AccordionTrigger className="text-left font-medium hover:text-primary transition-colors">
+              <AccordionTrigger className="text-left font-semibold text-slate-900 hover:text-primary transition-colors text-lg">
                 {faq.question}
               </AccordionTrigger>
-              <AccordionContent className="text-muted-foreground leading-relaxed">
+              <AccordionContent className="text-slate-700 leading-relaxed text-base">
                 {faq.answer}
               </AccordionContent>
             </AccordionItem>

@@ -43,6 +43,7 @@ export default function RouteIQ() {
     { id: "route-planning", title: "Route Planning", icon: Navigation },
     { id: "best-practices-scenarios", title: "Best Practices", icon: HelpCircle },
     { id: "mobile-app", title: "Mobile App", icon: Smartphone },
+    { id: "frequently-asked-questions", title: "FAQ", icon: HelpCircle },
     { id: "reports-dashboards", title: "Reports & Dashboards", icon: LayoutDashboard },
     { id: "quick-reference", title: "Quick Reference", icon: HelpCircle },
   ];
@@ -457,6 +458,34 @@ export default function RouteIQ() {
                       }
                     ]}
                   />
+
+                  <div className="mt-8">
+                    <h3 className="text-xl font-semibold text-slate-800 mb-4">Video Tutorials</h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div className="aspect-video rounded-lg overflow-hidden shadow-sm border border-slate-200">
+                        <iframe 
+                          width="100%" 
+                          height="100%" 
+                          src="https://www.youtube.com/embed/cubxmK6O3VY" 
+                          title="Everything You Need To Know About RouteIQ" 
+                          frameBorder="0" 
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                          allowFullScreen
+                        ></iframe>
+                      </div>
+                      <div className="aspect-video rounded-lg overflow-hidden shadow-sm border border-slate-200">
+                        <iframe 
+                          width="100%" 
+                          height="100%" 
+                          src="https://www.youtube.com/embed/ACjjXpHZnxc" 
+                          title="Live Tracking in RouteIQ" 
+                          frameBorder="0" 
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                          allowFullScreen
+                        ></iframe>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </CardContent>
