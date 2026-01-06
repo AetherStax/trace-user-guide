@@ -47,8 +47,8 @@ export default function RouteIQ() {
     { id: "mobile-app", title: "Mobile App", icon: Smartphone },
     { id: "frequently-asked-questions", title: "FAQ", icon: HelpCircle },
     { id: "reports-dashboards", title: "Reports & Dashboards", icon: LayoutDashboard },
-    { id: "quick-reference", title: "Quick Reference", icon: HelpCircle },
     { id: "quiz", title: "Certification Quiz", icon: Award },
+    { id: "quick-reference", title: "Quick Reference", icon: HelpCircle },
   ];
 
   useEffect(() => {
@@ -226,11 +226,7 @@ export default function RouteIQ() {
         );
       }
       if (id === "routeiq-quiz") {
-        return (
-          <div className="my-12 not-prose">
-            <RouteIQQuiz />
-          </div>
-        );
+        return null; // Rendered manually below
       }
       if (id === "mobile-app-buttons") {
         return (
@@ -440,14 +436,22 @@ export default function RouteIQ() {
             <CardContent className="p-8 md:p-12">
               <div className="prose prose-slate max-w-none">
                 <ReactMarkdown 
-                  remarkPlugins={[remarkGfm]}
+                  remarkPlugins={[remarkGfm]} 
                   rehypePlugins={[rehypeRaw]}
                   components={components}
                 >
                   {content}
                 </ReactMarkdown>
+                
+                {/* Certification Quiz Section - Manually added to control order */}
+                <div id="quiz" className="mt-12 pt-8 border-t border-slate-200 scroll-mt-24">
+                  <h2 className="text-3xl font-bold text-slate-900 mb-6">Certification Quiz</h2>
+                  <div className="my-8 not-prose">
+                    <RouteIQQuiz />
+                  </div>
+                </div>
 
-                {/* Manually rendered Quick Reference section */}
+                {/* Quick Reference Section - Manually added since custom components don't work well in markdown */}
                 <div id="quick-reference" className="mt-12 pt-8 border-t border-slate-200 scroll-mt-24">
                   <h2 className="text-3xl font-bold text-slate-900 mb-6">Quick Reference</h2>
                   
