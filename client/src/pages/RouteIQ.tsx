@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import rehypeRaw from "rehype-raw";
 import { QuickAccessBox } from "@/components/QuickAccessBox";
 import { 
   ArrowLeft, 
@@ -35,11 +36,12 @@ export default function RouteIQ() {
 
   const sections = [
     { id: "overview", title: "Overview", icon: BookOpen },
-    { id: "features", title: "Key Features", icon: Settings },
-    { id: "visualization", title: "Map Visualization", icon: MapPin },
+    { id: "key-features", title: "Key Features", icon: Settings },
+    { id: "map-visualization", title: "Map Visualization", icon: MapPin },
     { id: "route-planning", title: "Route Planning", icon: Navigation },
     { id: "mobile-app", title: "Mobile App", icon: Smartphone },
-    { id: "reports", title: "Reports & Dashboards", icon: LayoutDashboard },
+    { id: "reports-dashboards", title: "Reports & Dashboards", icon: LayoutDashboard },
+    { id: "quick-reference", title: "Quick Reference", icon: HelpCircle },
   ];
 
   useEffect(() => {
@@ -192,11 +194,10 @@ export default function RouteIQ() {
         {children}
       </code>
     ),
-    // Custom component for QuickAccessBox
+    // Custom component for QuickAccessBox - this won't work in standard markdown
+    // We'll handle this by rendering the Quick Reference section manually below the markdown
     quickaccess: ({ children, ...props }: any) => {
-      // Parse props from children or attributes if needed
-      // For now, we'll assume the markdown will use a specific structure or we'll replace it
-      return <QuickAccessBox {...props}>{children}</QuickAccessBox>;
+      return null; // Don't render anything from markdown
     }
   };
 
@@ -373,10 +374,49 @@ export default function RouteIQ() {
               <div className="prose prose-slate max-w-none">
                 <ReactMarkdown 
                   remarkPlugins={[remarkGfm]}
+                  rehypePlugins={[rehypeRaw]}
                   components={components}
                 >
                   {content}
                 </ReactMarkdown>
+
+                {/* Manually rendered Quick Reference section */}
+                <div id="quick-reference" className="mt-12 pt-8 border-t border-slate-200 scroll-mt-24">
+                  <h2 className="text-3xl font-bold text-slate-900 mb-6">Quick Reference</h2>
+                  
+                  <QuickAccessBox 
+                    title="Official Documentation" 
+                    links={[
+                      {
+                        text: "Visit Zoho Help",
+                        url: "https://help.zoho.com/portal/en/kb/routeiq",
+                        icon: "📚"
+                      }
+                    ]}
+                  />
+                  
+                  <QuickAccessBox 
+                    title="Mobile App Guide" 
+                    links={[
+                      {
+                        text: "View Mobile Guide",
+                        url: "https://help.zoho.com/portal/en/kb/routeiq/user-guide/mobile-app",
+                        icon: "📱"
+                      }
+                    ]}
+                  />
+                  
+                  <QuickAccessBox 
+                    title="Route Planning FAQ" 
+                    links={[
+                      {
+                        text: "Read FAQs",
+                        url: "https://help.zoho.com/portal/en/kb/routeiq/faqs",
+                        icon: "❓"
+                      }
+                    ]}
+                  />
+                </div>
               </div>
             </CardContent>
           </Card>
