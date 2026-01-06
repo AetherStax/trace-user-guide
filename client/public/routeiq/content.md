@@ -114,10 +114,10 @@ The RouteIQ mobile app is essential for field work. It syncs with your CRM and p
 
 <div class="flex gap-4 my-6 not-prose">
   <a href="https://play.google.com/store/apps/details?id=com.zoho.routeiq" target="_blank" class="hover:opacity-80 transition-opacity">
-    <img src="/routeiq/images/1cc3c1c658e385097e6fa0021c9a3cc8.png" alt="Get it on Google Play" class="h-12" />
+    <img src="/routeiq/images/google-play.png" alt="Get it on Google Play" class="h-12" />
   </a>
   <a href="https://apps.apple.com/us/app/zoho-routeiq/id1463931653" target="_blank" class="hover:opacity-80 transition-opacity">
-    <img src="/routeiq/images/ea76a3c99796eee1c729aaac90b35687.png" alt="Download on the App Store" class="h-12" />
+    <img src="/routeiq/images/app-store.png" alt="Download on the App Store" class="h-12" />
   </a>
 </div>
 
