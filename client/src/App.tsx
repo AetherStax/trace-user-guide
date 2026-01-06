@@ -7,6 +7,7 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import Encyclopedia from "./pages/Encyclopedia";
 import GoogleIntegration from "./pages/GoogleIntegration";
+import RouteIQ from "./pages/RouteIQ";
 
 function Router() {
   return (
@@ -14,6 +15,7 @@ function Router() {
       <Route path={"/"} component={Home} />
       <Route path={"/encyclopedia"} component={Encyclopedia} />
       <Route path={"/google-integration"} component={GoogleIntegration} />
+      <Route path={"/routeiq"} component={RouteIQ} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

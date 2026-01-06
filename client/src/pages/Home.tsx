@@ -191,6 +191,15 @@ export default function Home() {
               </svg>
               Google Setup
             </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => window.location.href = "/routeiq"}
+              className="hidden md:flex items-center gap-2 text-slate-700 hover:text-slate-900 border-slate-300"
+            >
+              <MapPin className="h-4 w-4" />
+              RouteIQ
+            </Button>
             <a
               href="https://gemini.google.com/gem/1lpEJWEdy1MGsTlew_m58YCiC4CopcCCe?usp=sharing"
               target="_blank"
@@ -242,6 +251,14 @@ export default function Home() {
                 <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
               </svg>
               Google Setup
+            </Button>
+            <Button
+              variant="outline"
+              className="w-full text-slate-700 border-slate-300 hover:bg-slate-50 flex items-center justify-start gap-2"
+              onClick={() => window.location.href = '/routeiq'}
+            >
+              <MapPin className="h-4 w-4" />
+              RouteIQ
             </Button>
             <a
               href="https://gemini.google.com/gem/1lpEJWEdy1MGsTlew_m58YCiC4CopcCCe?usp=sharing"

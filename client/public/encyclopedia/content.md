@@ -23,13 +23,14 @@
 5. [Google Integration](#-google-integration)
    - [Google Contacts Sync](#-google-contacts-sync)
    - [Google Calendar Sync](#-google-calendar-sync)
-   - [Gmail Chrome Extension](#-gmail-chrome-extension)
-6. [Inventory](#-inventory)
-   - [Service Products](#-service-products)
-   - [Vendors/Subs](#-vendorssubs)
-7. [Common Tasks & Workflows](#-common-tasks-workflows)
-8. [Tips & Best Practices](#-tips-best-practices)
-
+  26. [Gmail Chrome Extension](#-gmail-chrome-extension)
+27. [Zoho RouteIQ](#-zoho-routeiq)
+    - [Map Visualization](#-map-visualization)
+    - [Route Planning](#-route-planning)
+    - [Mobile App](#-mobile-app)
+28. [Inventory](#-inventory)  - [Service Products](#-service-products)
+   - [Vendors/Subs](#-vendorssubs)31. [Common Tasks & Workflows](#-common-tasks-workflows)
+32. [Tips & Best Practices](#-tips-best-practices)
 ---
 
 ## Introduction & CRM Fundamentals
@@ -1918,11 +1919,55 @@ If you encounter issues that you can't resolve:
 - **Google Workspace Marketplace:** [https://workspace.google.com/marketplace](https://workspace.google.com/marketplace)
 - **Chrome Web Store:** [https://chromewebstore.google.com](https://chromewebstore.google.com)
 
-## Inventory
+### Zoho RouteIQ
+
+### Map Visualization
+
+RouteIQ allows you to see your CRM data on a map, making it easier to plan your territory and identify opportunities.
+
+**Key Capabilities**:
+- **Filter by Criteria**: Show only leads with high deal value or specific status.
+- **Color Coding**: Differentiate prospects based on lead source or priority.
+- **Heat Maps**: Identify areas with high concentrations of potential clients.
+
+![Map Visualization](/routeiq/images/routeiq/web/map-reports_0.png)
+
+### Route Planning
+
+The Route Planning feature helps you organize customer visits efficiently. You can plan routes in advance or modify them on the go.
+
+**Creating a New Route**:
+1. Go to the **RouteIQ** tab in Zoho CRM.
+2. Select the **Routes** module from the dropdown.
+3. Click the **Create New Route** icon.
+4. Set **Route Name** and **Start Time**.
+5. Choose **Route Type**:
+   - **Scheduled Timing**: For fixed meeting times.
+   - **Flexible Timing**: For general visits (optimized for distance).
+
+![Create New Route](/routeiq/images/routeiq/web/creating-routes_1.png)
+
+**Adding Stops**:
+1. Click **Add Stops** in the route wizard.
+2. Select the module (Leads, Contacts, Accounts).
+3. Search for and select records.
+4. Click **Add** and then **Create**.
+
+### Mobile App
+
+The RouteIQ mobile app is essential for field work. It syncs with your CRM and provides turn-by-turn navigation.
+
+**Key Mobile Features**:
+- **Navigation**: One-click integration with Google Maps or Waze.
+- **Check-in/Check-out**: Log your arrival and departure times automatically.
+- **Near Me**: Find other prospects nearby if a meeting ends early.
+- **Meeting Notes**: Add notes immediately after a visit.
 
 ---
 
-## Service Products
+## Inventory
+
+### Service Products
 
 ### What are Service Products?
 
