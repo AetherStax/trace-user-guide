@@ -209,10 +209,10 @@ export default function RouteIQ() {
         return (
           <div className="flex gap-4 my-6 not-prose">
             <a href="https://play.google.com/store/apps/details?id=com.zoho.routeiq" target="_blank" className="hover:opacity-80 transition-opacity">
-              <img src="/routeiq/images/google-play.png" alt="Get it on Google Play" className="h-12" />
+              <img src="/routeiq/images/google-play-badge.svg" alt="Get it on Google Play" className="h-12" />
             </a>
             <a href="https://apps.apple.com/us/app/zoho-routeiq/id1463931653" target="_blank" className="hover:opacity-80 transition-opacity">
-              <img src="/routeiq/images/app-store.png" alt="Download on the App Store" className="h-12" />
+              <img src="/routeiq/images/app-store-badge.svg" alt="Download on the App Store" className="h-12" />
             </a>
           </div>
         );
