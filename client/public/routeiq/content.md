@@ -2,7 +2,7 @@
 
 **Boost your sales with location intelligence and optimized route planning.**
 
-RouteIQ is a powerful add-on for Zoho CRM that helps Business Development Managers visualize prospects on a map, plan efficient routes, and track field activities. This guide covers the essential features you need to know.
+RouteIQ is a powerful add-on for Zoho CRM that helps Business Development Managers visualize prospects on a map, plan efficient routes, and track field activities. This guide covers the essential features, best practices, and real-world usage scenarios.
 
 ---
 
@@ -101,6 +101,37 @@ The Route Planning feature helps you organize customer visits efficiently. You c
 
 ---
 
+## Best Practices & Scenarios
+
+To get the most out of RouteIQ, follow these best practices for common scenarios.
+
+### Scenario 1: The "Anchor" Visit
+**Goal:** You have one fixed meeting at 2:00 PM and want to fill the rest of the day with nearby prospects.
+
+1.  **Create a Route:** Select "Flexible Timing".
+2.  **Add the Anchor:** Add your 2:00 PM meeting first.
+3.  **Use "Near Me":** In the map view, filter for "Leads" within 5 miles of your anchor meeting.
+4.  **Add Stops:** Select 3-4 promising leads and add them to the route.
+5.  **Optimize:** RouteIQ will automatically sequence the other stops around your fixed 2:00 PM commitment to minimize driving.
+
+### Scenario 2: Territory Blitz
+**Goal:** You want to visit as many new leads as possible in a specific zip code on Tuesday.
+
+1.  **Map Filter:** Open Map Visualization and filter Leads by "Zip Code" = [Target Zip].
+2.  **Bulk Add:** Use the polygon tool to draw a circle around a cluster of pins.
+3.  **Create Route:** Select "Create Route" from the map actions.
+4.  **Optimize:** Choose "Flexible Timing" and let RouteIQ calculate the most efficient path to hit 10-12 stops in one day.
+
+### Scenario 3: End-of-Day Efficiency
+**Goal:** Your 4:00 PM meeting cancelled. You are in the field and want to make one more useful stop before heading home.
+
+1.  **Open Mobile App:** Tap the "Near Me" feature.
+2.  **Filter:** Select "Accounts" with "Last Activity Time" > 30 days ago.
+3.  **Action:** Find a dormant account nearby, click "Navigate," and drop in for a surprise check-in.
+4.  **Log It:** Check-in on the app to log the visit instantly.
+
+---
+
 ## Mobile App
 
 The RouteIQ mobile app is essential for field work. It syncs with your CRM and provides turn-by-turn navigation.
@@ -111,14 +142,7 @@ The RouteIQ mobile app is essential for field work. It syncs with your CRM and p
 *   **Near Me:** Find other prospects nearby if a meeting ends early.
 *   **Meeting Notes:** Add notes immediately after a visit.
 
-<div class="flex gap-4 my-6 not-prose">
-  <a href="https://play.google.com/store/apps/details?id=com.zoho.routeiq" target="_blank" class="hover:opacity-80 transition-opacity">
-    <img src="/routeiq/images/google-play.png" alt="Get it on Google Play" class="h-12" />
-  </a>
-  <a href="https://apps.apple.com/us/app/zoho-routeiq/id1463931653" target="_blank" class="hover:opacity-80 transition-opacity">
-    <img src="/routeiq/images/app-store.png" alt="Download on the App Store" class="h-12" />
-  </a>
-</div>
+<div id="mobile-app-buttons"></div>
 
 ---
 

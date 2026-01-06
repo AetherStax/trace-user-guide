@@ -39,6 +39,7 @@ export default function RouteIQ() {
     { id: "key-features", title: "Key Features", icon: Settings },
     { id: "map-visualization", title: "Map Visualization", icon: MapPin },
     { id: "route-planning", title: "Route Planning", icon: Navigation },
+    { id: "best-practices-scenarios", title: "Best Practices", icon: HelpCircle },
     { id: "mobile-app", title: "Mobile App", icon: Smartphone },
     { id: "reports-dashboards", title: "Reports & Dashboards", icon: LayoutDashboard },
     { id: "quick-reference", title: "Quick Reference", icon: HelpCircle },
@@ -202,6 +203,22 @@ export default function RouteIQ() {
         {children}
       </code>
     ),
+    // Custom renderer for the mobile app buttons placeholder
+    div: ({ id, ...props }: any) => {
+      if (id === "mobile-app-buttons") {
+        return (
+          <div className="flex gap-4 my-6 not-prose">
+            <a href="https://play.google.com/store/apps/details?id=com.zoho.routeiq" target="_blank" className="hover:opacity-80 transition-opacity">
+              <img src="/routeiq/images/google-play.png" alt="Get it on Google Play" className="h-12" />
+            </a>
+            <a href="https://apps.apple.com/us/app/zoho-routeiq/id1463931653" target="_blank" className="hover:opacity-80 transition-opacity">
+              <img src="/routeiq/images/app-store.png" alt="Download on the App Store" className="h-12" />
+            </a>
+          </div>
+        );
+      }
+      return <div id={id} {...props} />;
+    },
     // Custom component for QuickAccessBox - this won't work in standard markdown
     // We'll handle this by rendering the Quick Reference section manually below the markdown
     quickaccess: ({ children, ...props }: any) => {
