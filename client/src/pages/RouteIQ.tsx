@@ -5,6 +5,8 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeRaw from "rehype-raw";
 import { QuickAccessBox } from "@/components/QuickAccessBox";
+import { TerritoryBlitzSimulator } from "@/components/TerritoryBlitzSimulator";
+import { RouteIQFAQ } from "@/components/RouteIQFAQ";
 import { 
   ArrowLeft, 
   BookOpen, 
@@ -205,6 +207,20 @@ export default function RouteIQ() {
     ),
     // Custom renderer for the mobile app buttons placeholder
     div: ({ id, ...props }: any) => {
+      if (id === "territory-blitz-simulator") {
+        return (
+          <div className="my-8 not-prose">
+            <TerritoryBlitzSimulator />
+          </div>
+        );
+      }
+      if (id === "routeiq-faq") {
+        return (
+          <div className="my-8 not-prose">
+            <RouteIQFAQ />
+          </div>
+        );
+      }
       if (id === "mobile-app-buttons") {
         return (
           <div className="flex gap-4 my-6 not-prose">

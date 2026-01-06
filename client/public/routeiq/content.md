@@ -117,6 +117,8 @@ To get the most out of RouteIQ, follow these best practices for common scenarios
 ### Scenario 2: Territory Blitz
 **Goal:** You want to visit as many new leads as possible in a specific zip code on Tuesday.
 
+<div id="territory-blitz-simulator"></div>
+
 1.  **Map Filter:** Open Map Visualization and filter Leads by "Zip Code" = [Target Zip].
 2.  **Bulk Add:** Use the polygon tool to draw a circle around a cluster of pins.
 3.  **Create Route:** Select "Create Route" from the map actions.
@@ -143,6 +145,12 @@ The RouteIQ mobile app is essential for field work. It syncs with your CRM and p
 *   **Meeting Notes:** Add notes immediately after a visit.
 
 <div id="mobile-app-buttons"></div>
+
+---
+
+## Frequently Asked Questions
+
+<div id="routeiq-faq"></div>
 
 ---
 
