@@ -16,7 +16,8 @@ import {
   ChevronRight,
   ChevronDown,
   MapPin,
-  HelpCircle
+  HelpCircle,
+  PlayCircle
 } from "lucide-react";
 
 export default function Home() {
@@ -200,6 +201,15 @@ export default function Home() {
               <MapPin className="h-4 w-4" />
               RouteIQ
             </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => window.location.href = "/video-library"}
+              className="hidden md:flex items-center gap-2 text-slate-700 hover:text-slate-900 border-slate-300"
+            >
+              <PlayCircle className="h-4 w-4" />
+              Videos
+            </Button>
             <a
               href="https://gemini.google.com/gem/1lpEJWEdy1MGsTlew_m58YCiC4CopcCCe?usp=sharing"
               target="_blank"
@@ -259,6 +269,14 @@ export default function Home() {
             >
               <MapPin className="h-4 w-4" />
               RouteIQ
+            </Button>
+            <Button
+              variant="outline"
+              className="w-full text-slate-700 border-slate-300 hover:bg-slate-50 flex items-center justify-start gap-2"
+              onClick={() => window.location.href = '/video-library'}
+            >
+              <PlayCircle className="h-4 w-4" />
+              Video Library
             </Button>
             <a
               href="https://gemini.google.com/gem/1lpEJWEdy1MGsTlew_m58YCiC4CopcCCe?usp=sharing"

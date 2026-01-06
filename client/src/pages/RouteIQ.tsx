@@ -7,6 +7,7 @@ import rehypeRaw from "rehype-raw";
 import { QuickAccessBox } from "@/components/QuickAccessBox";
 import { TerritoryBlitzSimulator } from "@/components/TerritoryBlitzSimulator";
 import { RouteIQFAQ } from "@/components/RouteIQFAQ";
+import { RouteIQQuiz } from "@/components/RouteIQQuiz";
 import { 
   ArrowLeft, 
   BookOpen, 
@@ -18,7 +19,8 @@ import {
   Menu,
   X,
   Home as HomeIcon,
-  Settings
+  Settings,
+  Award
 } from "lucide-react";
 
 export default function RouteIQ() {
@@ -46,6 +48,7 @@ export default function RouteIQ() {
     { id: "frequently-asked-questions", title: "FAQ", icon: HelpCircle },
     { id: "reports-dashboards", title: "Reports & Dashboards", icon: LayoutDashboard },
     { id: "quick-reference", title: "Quick Reference", icon: HelpCircle },
+    { id: "quiz", title: "Certification Quiz", icon: Award },
   ];
 
   useEffect(() => {
@@ -219,6 +222,13 @@ export default function RouteIQ() {
         return (
           <div className="my-8 not-prose">
             <RouteIQFAQ />
+          </div>
+        );
+      }
+      if (id === "routeiq-quiz") {
+        return (
+          <div className="my-12 not-prose">
+            <RouteIQQuiz />
           </div>
         );
       }

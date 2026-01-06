@@ -78,7 +78,6 @@ The Route Planning feature helps you organize customer visits efficiently. You c
 ![Create New Route](/routeiq/images/routeiq/web/creating-routes_1.png)
 
 ### Setting Up Route Details
-
 1.  **Route Name:** Give your route a descriptive name (e.g., "Monday - Downtown Visits").
 2.  **Start Time:** Set the date and time for the journey to begin.
 3.  **Route Type:**
@@ -159,6 +158,7 @@ The RouteIQ mobile app is essential for field work. It syncs with your CRM and p
 Track your performance and optimize your schedule with built-in reports.
 
 ### Available Reports:
+
 1.  **Planned vs. Completed Visits:** See how many scheduled visits were actually made.
 2.  **Travel Distance:** Compare planned mileage vs. actual mileage.
 3.  **Route Deviation:** Identify when and why routes were changed.
@@ -172,3 +172,11 @@ Your personal dashboard shows:
 *   Weekly performance trends
 *   Mileage tracking
 *   Route status distribution
+
+<div id="quiz"></div>
+
+## Certification Quiz
+
+Test your knowledge of RouteIQ workflows and earn your certification badge.
+
+<div id="routeiq-quiz"></div>
