@@ -79,7 +79,6 @@ The Route Planning feature helps you organize customer visits efficiently. You c
 
 ### Setting Up Route Details
 
-
 1.  **Route Name:** Give your route a descriptive name (e.g., "Monday - Downtown Visits").
 2.  **Start Time:** Set the date and time for the journey to begin.
 3.  **Route Type:**
