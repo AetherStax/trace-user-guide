@@ -416,6 +416,21 @@ export default function RouteIQ() {
                 </button>
               );
             })}
+            
+            <div className="pt-4 mt-4 border-t border-slate-200">
+              <button
+                onClick={() => window.location.href = '/video-library'}
+                className="flex w-full items-center gap-3 rounded-lg px-4 py-2 text-sm font-medium text-slate-600 hover:bg-white/50 hover:text-slate-900 transition-colors"
+              >
+                <div className="h-4 w-4 flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <polygon points="10 8 16 12 10 16 10 8" />
+                  </svg>
+                </div>
+                Video Library
+              </button>
+            </div>
           </div>
         </aside>
 

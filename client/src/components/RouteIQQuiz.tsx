@@ -204,8 +204,8 @@ export function RouteIQQuiz() {
               onClick={() => handleOptionSelect(index)}
               disabled={isAnswerChecked}
             >
-              <span className="mr-2 font-semibold text-slate-400">{String.fromCharCode(65 + index)}.</span>
-              {option}
+              <span className="mr-2 font-bold text-slate-500">{String.fromCharCode(65 + index)}.</span>
+              <span className="text-slate-900 font-medium">{option}</span>
               {icon}
             </Button>
           );
