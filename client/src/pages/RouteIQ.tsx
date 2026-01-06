@@ -154,6 +154,14 @@ export default function RouteIQ() {
         {children}
       </a>
     ),
+    img: ({ src, alt, ...props }: any) => (
+      <img
+        src={src}
+        alt={alt}
+        className="rounded-lg shadow-md border border-slate-200 my-6 max-w-full h-auto"
+        {...props}
+      />
+    ),
     table: ({ children, ...props }: any) => (
       <div className="overflow-x-auto mb-6">
         <table className="min-w-full divide-y divide-slate-200 border border-slate-200" {...props}>
